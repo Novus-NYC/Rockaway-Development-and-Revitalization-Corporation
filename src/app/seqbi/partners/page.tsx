@@ -75,7 +75,7 @@ export default function Page() {
       <div className="wrap pb-[var(--s-normal)]">
         {list.map((p) => (
           <section key={p.id} id={p.id} aria-labelledby={`${p.id}-h`} className="grid12 gap-y-6 border-t border-line py-[var(--s-tight)]">
-            <h2 id={`${p.id}-h`} className="t-h2 col-span-12 lg:col-span-3" data-reveal="wipe">
+            <h2 id={`${p.id}-h`} className="col-span-12 font-display text-[clamp(1.75rem,1.2rem+1.6vw,2.625rem)] leading-[1.04] tracking-[-0.022em] text-violet lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-3 lg:self-start" data-reveal="wipe">
               <span className="wipe">{p.title}</span>
             </h2>
             <div className="col-span-12 lg:col-span-9">

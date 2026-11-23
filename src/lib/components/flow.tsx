@@ -107,7 +107,7 @@ export function SectionIndex({ items, label = "On this page" }: { items: { id: s
 export function LongPage({ blocks, alts, captions, fallbackAlt, children }: FlowProps & { children?: React.ReactNode }) {
   const { lead, sections: secs } = sections(blocks)
   return (
-    <div className="wrap grid12 gap-y-8 border-t border-line pb-[var(--s-normal)] pt-[var(--s-tight)]">
+    <div className="wrap grid12 gap-y-8 pt-[var(--s-tight)]">
       <aside className="col-span-12 lg:col-span-3">
         {secs.length > 1 ? <SectionIndex items={secs.map((s) => ({ id: s.id!, title: s.title! }))} /> : null}
       </aside>
@@ -118,7 +118,9 @@ export function LongPage({ blocks, alts, captions, fallbackAlt, children }: Flow
           </div>
         ) : null}
         {secs.map((s, i) => (
-          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className={`${i || lead.length ? "border-t border-line pt-[var(--s-tight)]" : ""} pb-[var(--s-tight)]`}>
+          // Sections alternate paper and mist bands that run the full width of the page.
+          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className={`${i % 2 ? "band-mist pt-[var(--s-normal)]" : i || lead.length ? "pt-[var(--s-normal)]" : ""} pb-[var(--s-normal)]`}>
+            <span aria-hidden="true" className="mb-5 block h-[3px] w-14 bg-brass" data-reveal="rule" />
             <h2 id={`${s.id}-h`} className="t-h2 max-w-[44rem]" data-reveal="wipe">
               <span className="wipe">{s.title}</span>
             </h2>

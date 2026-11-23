@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import DocList from "@/lib/components/doc-list"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 
 export const metadata: Metadata = {
   title: "Far Rockaway Businesses Information",
@@ -20,9 +21,9 @@ export default function Page() {
           contain: true,
         }}
       />
-      <div className="wrap grid12 border-t border-line pb-[var(--s-normal)] pt-[var(--s-tight)]">
+      <div className="wrap grid12 pb-[var(--s-normal)] pt-[var(--s-tight)]">
         <DocList
-          className="col-span-12 lg:col-span-9 lg:col-start-4"
+          className="col-span-12 lg:col-span-10 lg:col-start-3"
           docs={[
             { label: "Directory of Downtown Far Rockaway Businesses", href: "/documents/DFR-Business-Guide-April-2022.pdf" },
             { label: "Downtown Far Rockaway Retail Vacancy Report March 2022", href: "/documents/Downtown-Far-Rockaway-Vacancy-Report-March-2022.pdf" },
@@ -31,6 +32,7 @@ export default function Page() {
           ]}
         />
       </div>
+      <Related title="More in Commercial Revitalization" links={[{ label: "Commercial Revitalization", href: "/commercial-revitalization/" }, { label: "COVID-19 Business Resource Center", href: "/business-resource-center/" }]} />
     </>
   )
 }

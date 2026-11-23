@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { SectionIndex, slugify } from "@/lib/components/flow"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 import { site } from "@/data/site"
 import staff from "@/content/staff.json"
 
@@ -59,6 +60,7 @@ export default function Page() {
           })}
         </div>
       </div>
+      <Related title="More about RDRC" links={[{ label: "About Us", href: "/about-us/" }, { label: "Our History", href: "/about-us/our-history/" }, { label: "Board of Directors", href: "/about-us/board-of-directors/" }, { label: "Corporate Compliance", href: "/corporate-compliance/" }]} />
     </>
   )
 }

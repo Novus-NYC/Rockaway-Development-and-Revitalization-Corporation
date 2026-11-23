@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { SectionIndex, slugify } from "@/lib/components/flow"
 import LinkList from "@/lib/components/link-list"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 import { Blocks } from "@/lib/components/rich"
 import type { Block, ListBlock } from "@/lib/content"
 import { textOf } from "@/lib/content"
@@ -80,6 +81,7 @@ export default function Page() {
           ))}
         </div>
       </div>
+      <Related title="More in Commercial Revitalization" links={[{ label: "Commercial Revitalization", href: "/commercial-revitalization/" }, { label: "Far Rockaway Businesses Information", href: "/far-rockaway-businesses-information/" }]} />
     </>
   )
 }

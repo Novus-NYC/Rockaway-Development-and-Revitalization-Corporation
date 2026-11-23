@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 import { media } from "@/lib/media"
 import supporters from "@/content/supporters.json"
 
@@ -32,6 +33,7 @@ export default function Page() {
           })}
         </ul>
       </div>
+      <Related title="More about RDRC" links={[{ label: "About Us", href: "/about-us/" }, { label: "Contact Us", href: "/contact-us/" }]} />
     </>
   )
 }

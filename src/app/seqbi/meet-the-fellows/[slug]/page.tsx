@@ -4,6 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Arrow } from "@/lib/components/icons"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 import { fellowsPages } from "@/data/fellows"
 import { media } from "@/lib/media"
 
@@ -83,6 +84,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </ul>
         </div>
       </nav>
+      <Related title="More in SEQBI" links={[{ label: "Meet the Fellows", href: "/seqbi/meet-the-fellows/" }, { label: "Eligibility Requirements", href: "/seqbi/eligibility-requirements/" }, { label: "Partners", href: "/seqbi/partners/" }]} />
     </>
   )
 }

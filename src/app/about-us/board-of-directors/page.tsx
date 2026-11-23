@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 import board from "@/content/board.json"
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function Page() {
           ))}
         </ul>
       </div>
+      <Related title="More about RDRC" links={[{ label: "About Us", href: "/about-us/" }, { label: "Our History", href: "/about-us/our-history/" }, { label: "Staff Directory", href: "/about-us/staff-directory/" }, { label: "Corporate Compliance", href: "/corporate-compliance/" }]} />
     </>
   )
 }

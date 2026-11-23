@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import DocList from "@/lib/components/doc-list"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 
 export const metadata: Metadata = {
   title: "Applications",
@@ -20,15 +21,16 @@ export default function Page() {
           caption: "Image provided by Arverne By The Sea",
         }}
       />
-      <div className="wrap grid12 border-t border-line pb-[var(--s-normal)] pt-[var(--s-tight)]">
+      <div className="wrap grid12 pb-[var(--s-normal)] pt-[var(--s-tight)]">
         <DocList
-          className="col-span-12 lg:col-span-9 lg:col-start-4"
+          className="col-span-12 lg:col-span-10 lg:col-start-3"
           docs={[
             { label: "RDRC Housing Forms", href: "/documents/Housing-Forms.pdf" },
             { label: "Fillable Form – RDRC CREDIT COUNSELING CONSENT FORM", href: "/documents/Fillable-Form-RDRC-CREDIT-COUNSELING-CONSENT-FORM.pdf" },
           ]}
         />
       </div>
+      <Related title="More in Neighborhood Preservation" links={[{ label: "Neighborhood Preservation Services", href: "/neighborhood-preservation/" }, { label: "Contact Us", href: "/contact-us/" }]} />
     </>
   )
 }

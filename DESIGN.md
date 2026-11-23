@@ -109,6 +109,21 @@ the form got bolder (see `research/BRIEF.md`).
 - **Fixes:** 2px phone overflow (header), footer mission words now ink in from 0.55 opacity
   (AA), every link and button at least 44px tall, focus rings light on violet and violet on gold.
 
+### Third pass: footer and inner pages (after Tahmid's review)
+
+- **Footer:** the phone number lettered in gold at display size, the address big beneath it
+  (map link), the mission in italic with Donate and Newsletter buttons, then the same footer
+  pages grouped as Programs, RDRC and Resources, a contact list, social icons and the small print.
+- **Long program pages:** sections alternate paper and full-width mist bands, each heading
+  opened by a short brass rule.
+- **Document pages** (Applications, Corporate Compliance, Far Rockaway Businesses Information):
+  documents are large lettered rows with a violet PDF tag that fills with brass.
+- **Eligibility Requirements:** the four criteria lettered large.
+- **SYEP galleries:** every sixth photograph set large, so the set reads as a spread.
+- **Every page now ends** with a gold band of related pages before the footer.
+- Titles with a word of 11 letters or more take the smaller title size, so no word splits.
+- The nine em dashes in the news and partner copy became colons, commas or parentheses.
+
 ## Composition plan (first pass, one layout family per section)
 
 ```

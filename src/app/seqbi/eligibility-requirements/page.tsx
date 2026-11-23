@@ -23,12 +23,12 @@ export default function Page() {
         intro={<p>Eligible businesses must meet the following minimum criteria:</p>}
         image={{ src: "/media/2025/09/Bitmap-11.webp", alt: "A SEQBI session in a conference room, with Fellows at round tables facing a projected presentation" }}
       />
-      <div className="wrap grid12 border-t border-line pb-[var(--s-normal)] pt-[var(--s-tight)]">
-        <ul className="col-span-12 border-b border-line lg:col-span-9 lg:col-start-4">
+      <div className="wrap grid12 pb-[var(--s-normal)] pt-[var(--s-tight)]">
+        <ul className="col-span-12 border-b-2 border-violet lg:col-span-10 lg:col-start-3">
           {criteria.map((c, i) => (
-            <li key={c} className="flex gap-5 border-t border-line py-5" data-reveal style={{ "--i": i } as React.CSSProperties}>
-              <span aria-hidden="true" className="mt-[0.7em] size-2 shrink-0 rounded-full bg-brass" />
-              <span className="t-h3 max-w-[38rem]">{c}</span>
+            <li key={c} className="flex gap-[clamp(1rem,2vw,1.75rem)] border-t border-line-strong py-[clamp(1.25rem,2.4vw,2rem)]" data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <span aria-hidden="true" className="mt-[0.55em] size-3 shrink-0 rounded-full bg-brass" />
+              <span className="max-w-[44rem] font-display text-[clamp(1.5rem,1.1rem+1.5vw,2.5rem)] leading-[1.1] tracking-[-0.02em] text-violet">{c}</span>
             </li>
           ))}
         </ul>

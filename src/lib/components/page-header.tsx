@@ -17,7 +17,9 @@ type Props = {
 /** Title block shared by the inner pages: a violet band with the title lettered big, and the
  *  page's own photograph hanging off the bottom of the band onto the paper below. */
 export default function PageHeader({ title, trail, intro, image, children }: Props) {
-  const long = title.length > 26
+  // Long titles, or titles with a long word ("Requirements", "Revitalization"), take the smaller size
+  // so no word is ever split across lines.
+  const long = title.length > 26 || Math.max(...title.split(/\s+/).map((w) => w.length)) >= 11
   // Large originals take a tall crop; the small 640px header photographs keep their own shape.
   const big = image ? media(image.src).w >= 1100 : false
   return (
@@ -41,7 +43,7 @@ export default function PageHeader({ title, trail, intro, image, children }: Pro
             </p>
           ) : null}
           <h1
-            className="mt-5 font-display text-paper [overflow-wrap:anywhere]"
+            className="mt-5 font-display text-paper [hyphens:manual]"
             style={{ "--i": 1, fontSize: long ? "var(--t-h1-long)" : "var(--t-h1)", lineHeight: long ? 0.98 : 0.9, letterSpacing: "-0.032em" } as React.CSSProperties}
             data-intro="words"
           >

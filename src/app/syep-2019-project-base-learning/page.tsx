@@ -14,6 +14,7 @@ export default function Page() {
       title="SYEP 2019 Project Base Learning"
       blocks={blocks as Block[]}
       subject="SYEP 2019 Project Base Learning"
+      related={[{ label: "Youth Services", href: "/youth-services/" }, { label: "SYEP 2019 Project Base Learning Technology", href: "/syep-2019-project-base-learning-technology/" }]}
       image={{ src: "/media/2019/10/IMG_8470-e1572538650359.jpg", alt: "Two young women present on stage to a seated panel during SYEP 2019" }}
     />
   )

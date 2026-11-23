@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { LongPage, sections } from "@/lib/components/flow"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 import { Rich } from "@/lib/components/rich"
 import type { Block } from "@/lib/content"
 import data from "@/content/pages/neighborhood-preservation.json"
@@ -34,6 +35,7 @@ export default function Page() {
           "/media/2019/04/neighborhood-03.jpg": "Close-up of credit cards",
         }}
       />
+      <Related title="More in Neighborhood Preservation" links={[{ label: "Applications", href: "/applications/" }, { label: "Contact Us", href: "/contact-us/" }]} />
     </>
   )
 }

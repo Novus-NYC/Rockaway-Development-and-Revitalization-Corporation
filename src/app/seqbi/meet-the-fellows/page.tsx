@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Arrow } from "@/lib/components/icons"
 import PageHeader from "@/lib/components/page-header"
+import Related from "@/lib/components/related"
 import { fellowsPages } from "@/data/fellows"
 import { cohorts } from "@/data/site"
 
@@ -40,6 +41,7 @@ export default function Page() {
           })}
         </ul>
       </div>
+      <Related title="More in SEQBI" links={[{ label: "Southeast Queens Business Incubator", href: "/seqbi/" }, { label: "Eligibility Requirements", href: "/seqbi/eligibility-requirements/" }, { label: "Partners", href: "/seqbi/partners/" }]} />
     </>
   )
 }
