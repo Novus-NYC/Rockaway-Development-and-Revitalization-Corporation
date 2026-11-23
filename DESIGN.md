@@ -88,7 +88,28 @@ round for the seal and for people (portraits sit in discs).
   travel.
 - Built with CSS, one IntersectionObserver and the Web Animations API. No animation library.
 
-## Composition plan (one layout family per section)
+## Second pass: the name on the plaza
+
+Review of the first build: too much text, too little visual weight. The content is unchanged;
+the form got bolder (see `research/BRIEF.md`).
+
+- **Scale.** Page titles up to 8rem, the home opening letters "Rockaway" across the full width
+  (about 17rem on a laptop). Section headings up to 3.75rem.
+- **Bands.** Every section is a full band of one seal color, and they alternate down the page:
+  violet opening, paper, the brass's light gold (`brass-light`, `#DDB877`, violet text 8.7:1),
+  mist, paper, violet footer. Related links at the foot of inner pages sit on gold.
+- **Hanging photographs.** The home photo sequence and each inner page's photograph hang off
+  the bottom of the violet band onto the paper (a hard-stop gradient, `--hang`).
+- **Name plates.** Areas of focus are four big photographs at different heights; each name sits
+  on a paper plate over the photo's lower edge with a brass rule that fills on hover.
+- **One photo grade** for every photograph: `contrast(1.06) saturate(1.1)`, square corners.
+- **Home additions are previews of existing content only:** the About Us paragraph (verbatim),
+  the founding year, and the latest RDRC News posts. "No Events" replaces the empty calendar
+  until events exist.
+- **Fixes:** 2px phone overflow (header), footer mission words now ink in from 0.55 opacity
+  (AA), every link and button at least 44px tall, focus rings light on violet and violet on gold.
+
+## Composition plan (first pass, one layout family per section)
 
 ```
 Home

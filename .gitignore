@@ -43,3 +43,4 @@ node_modules
 
 # visual QA output
 .shots/
+.profile/

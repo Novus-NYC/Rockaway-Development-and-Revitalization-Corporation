@@ -90,11 +90,11 @@ export function SectionIndex({ items, label = "On this page" }: { items: { id: s
   return (
     <nav aria-label={label} className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
       <p className="t-label">{label}</p>
-      <ol className="mt-3 grid gap-x-[var(--gutter)] gap-y-1 text-[0.9375rem] leading-snug text-muted max-lg:sm:grid-cols-2">
+      <ol className="mt-2 grid gap-x-[var(--gutter)] gap-y-0 text-[0.9375rem] leading-snug text-muted max-lg:sm:grid-cols-2">
         {items.map((s) => (
           <li key={s.id}>
-            <a href={`#${s.id}`} className="draw inline-block py-1 hover:text-violet">
-              {s.title}
+            <a href={`#${s.id}`} className="inline-flex min-h-[44px] items-center py-1 hover:text-violet">
+              <span className="draw">{s.title}</span>
             </a>
           </li>
         ))}

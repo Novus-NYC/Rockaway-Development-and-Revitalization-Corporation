@@ -26,12 +26,13 @@
   --margin: clamp(1.25rem, 4vw, 4rem);
   --header-h: 4.5rem;
 
-  --t-display: clamp(2.375rem, 1.1rem + 4.4vw, 4.75rem);
-  --t-h1: clamp(2.25rem, 1.35rem + 3.6vw, 4.5rem);
-  --t-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
-  --t-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --t-display: clamp(3rem, 1rem + 8vw, 9rem);
+  --t-h1: clamp(2.875rem, 1.1rem + 6.6vw, 8rem);
+  --t-h1-long: clamp(2.375rem, 1.2rem + 4vw, 5.5rem);
+  --t-h2: clamp(1.875rem, 1.15rem + 2.6vw, 3.75rem);
+  --t-h3: clamp(1.3rem, 1.15rem + 0.6vw, 1.75rem);
   --t-lede: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
-  --t-body: 1.0625rem;
+  --t-body: 1.125rem;
   --t-small: 0.9375rem;
   --t-label: 0.75rem;
 
@@ -127,22 +128,22 @@
   .t-display {
     font-family: var(--font-zodiak), Georgia, serif;
     font-size: var(--t-display);
-    line-height: 1.04;
-    letter-spacing: -0.022em;
+    line-height: 0.9;
+    letter-spacing: -0.036em;
     color: var(--violet);
   }
   .t-h1 {
     font-family: var(--font-zodiak), Georgia, serif;
     font-size: var(--t-h1);
-    line-height: 1.02;
-    letter-spacing: -0.024em;
+    line-height: 0.94;
+    letter-spacing: -0.032em;
     color: var(--violet);
   }
   .t-h2 {
     font-family: var(--font-zodiak), Georgia, serif;
     font-size: var(--t-h2);
-    line-height: 1.1;
-    letter-spacing: -0.016em;
+    line-height: 1.02;
+    letter-spacing: -0.024em;
     color: var(--violet);
   }
   .t-h3 {
@@ -283,6 +284,11 @@
     display: block;
     overflow: clip;
     background: var(--mist);
+  }
+  .unmask > img,
+  .frame > img,
+  .hero-seq__slide img {
+    filter: contrast(1.06) saturate(1.1);
   }
   .unmask > img {
     display: block;
@@ -626,8 +632,8 @@ a:focus-visible > .arrow--left,
   .seq-btn {
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 50%;
     transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
   }
@@ -1253,7 +1259,7 @@ html[data-nav] .hero-seq__frame::after {
 }
 @keyframes ink {
   from {
-    opacity: 0.28;
+    opacity: 0.55;
   }
 }
 @keyframes grow {
@@ -1340,4 +1346,124 @@ html[data-nav] .hero-seq__frame::after {
   from {
     translate: 0 calc(1.25rem + var(--i, 0) * 2.25rem);
   }
+}
+
+/* ------------------------------------------------------------------ the name on the plaza
+   Home opening: violet down to a line part-way through the photographs, so the photograph and
+   its caption hang off the band onto the paper below. */
+.home-hero {
+  --hang: 13rem;
+  background: linear-gradient(var(--violet) calc(100% - var(--hang)), var(--paper) 0);
+  padding-bottom: 0.5rem;
+}
+@media (min-width: 640px) {
+  .home-hero {
+    --hang: 10rem;
+  }
+}
+@media (min-width: 1024px) {
+  .home-hero {
+    --hang: clamp(9rem, 12vw, 12rem);
+  }
+}
+
+/* A name plate over the lower edge of a photograph, like the plaque under a banner. */
+.plate-link {
+  position: relative;
+}
+.plate {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  width: fit-content;
+  max-width: 84%;
+  margin-top: calc(-1 * clamp(2.25rem, 4.5vw, 4.25rem));
+  padding: clamp(0.75rem, 1.4vw, 1.25rem) clamp(1rem, 2vw, 1.75rem) 0 0;
+  background: var(--paper);
+}
+.plate::before {
+  /* the brass rule along the top of the plate fills in when the area is pointed at */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--brass) 50%, transparent 50%) right / 201% 100% no-repeat;
+  transition: background-position 0.6s var(--ease);
+}
+.plate__name {
+  font-family: var(--font-zodiak), Georgia, serif;
+  font-size: clamp(2rem, 1rem + 3.4vw, 4.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--violet);
+}
+.plate__arrow {
+  flex: none;
+  margin-bottom: 0.35em;
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  color: var(--brass-ink);
+}
+.plate-link:focus-visible {
+  outline-offset: 6px;
+}
+.plate-link:focus-visible .plate::before {
+  background-position: left;
+}
+@media (hover: hover) {
+  .plate-link:hover .plate::before {
+    background-position: left;
+  }
+  .plate-link:hover .unmask {
+    --rest: 1.04;
+  }
+}
+
+/* Page header: a violet band with the title lettered big; the page's photograph hangs off it. */
+.page-band {
+  --hang: 0rem;
+  background: linear-gradient(var(--violet) calc(100% - var(--hang)), var(--paper) 0);
+}
+.page-band[data-hang] {
+  --hang: clamp(4rem, 9vw, 8rem);
+}
+.page-band .t-label,
+.page-band .t-label a {
+  color: var(--brass-light);
+}
+.page-band .btn {
+  color: var(--violet);
+  background: linear-gradient(to right, var(--brass-light) 50%, var(--paper) 50%) right / 201% 100% no-repeat;
+}
+.page-band :focus-visible,
+.bg-violet :focus-visible,
+footer :focus-visible {
+  outline-color: var(--brass-light);
+}
+.bg-brass-light :focus-visible {
+  outline-color: var(--violet);
+}
+.home-hero .btn:focus-visible,
+.home-hero .link:focus-visible {
+  outline-color: var(--brass-light);
+}
+@media (hover: hover) {
+  a.tap:hover > .link {
+    background-size: 100% 0.5em;
+  }
+}
+a.tap:focus-visible > .link {
+  background-size: 100% 2px;
+}
+/* an underline inside a larger tap area draws when the whole link is pointed at */
+@media (hover: hover) {
+  a:hover .draw {
+    background-size: 100% 1px;
+  }
+}
+a:focus-visible .draw {
+  background-size: 100% 1px;
 }

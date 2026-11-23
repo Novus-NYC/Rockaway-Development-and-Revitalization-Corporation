@@ -32,26 +32,26 @@ export default function Footer() {
 
           <div className="lg:col-span-3">
             <h2 className="t-label !text-brass-light">Contact</h2>
-            <dl className="tabular mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 leading-relaxed">
+            <dl className="tabular mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 leading-relaxed">
               <dt className="text-lilac">Telephone</dt>
-              <dd><a href={site.phone.href} className="link">{site.phone.label}</a></dd>
+              <dd><a href={site.phone.href} className="tap inline-flex min-h-[44px] items-center"><span className="link">{site.phone.label}</span></a></dd>
               <dt className="text-lilac">Fax</dt>
-              <dd>{site.fax}</dd>
+              <dd className="py-2.5">{site.fax}</dd>
               <dt className="text-lilac">Email</dt>
-              <dd><a href={`mailto:${site.email}`} className="link">{site.email}</a></dd>
+              <dd className="min-w-0"><a href={`mailto:${site.email}`} className="tap inline-flex min-h-[44px] items-center"><span className="link">{site.email}</span></a></dd>
               <dt className="text-lilac">TTY/TDD</dt>
-              <dd><a href={site.tty.href} className="link">{site.tty.label}</a></dd>
+              <dd><a href={site.tty.href} className="tap inline-flex min-h-[44px] items-center"><span className="link">{site.tty.label}</span></a></dd>
               <dt className="text-lilac">Voice Relay</dt>
-              <dd><a href={site.voiceRelay.href} className="link">{site.voiceRelay.label}</a></dd>
+              <dd><a href={site.voiceRelay.href} className="tap inline-flex min-h-[44px] items-center"><span className="link">{site.voiceRelay.label}</span></a></dd>
             </dl>
           </div>
 
           <nav aria-label="Footer" className="sm:col-span-2 lg:col-span-4">
             <h2 className="t-label !text-brass-light">Pages</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-[var(--gutter)] gap-y-1.5 text-[0.9375rem] leading-relaxed">
+            <ul className="mt-3 grid grid-cols-2 gap-x-[var(--gutter)] text-[0.9375rem] leading-snug">
               {[...footerNav, ...footerMore].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="draw">{l.label}</Link>
+                  <Link href={l.href} className="inline-flex min-h-[44px] items-center"><span className="draw">{l.label}</span></Link>
                 </li>
               ))}
             </ul>
@@ -59,17 +59,17 @@ export default function Footer() {
 
           <div className="lg:col-span-2">
             <h2 className="t-label !text-brass-light">Follow</h2>
-            <ul className="mt-3 grid gap-1.5 leading-relaxed">
+            <ul className="mt-3 grid leading-snug">
               {site.social.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="group draw">
-                    {s.label} <Arrow dir="out" />
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-[44px] items-center gap-1">
+                    <span className="draw">{s.label}</span> <Arrow dir="out" />
                   </a>
                 </li>
               ))}
               <li className="mt-2">
-                <a href={site.newsletterUrl} target="_blank" rel="noopener noreferrer" className="group draw">
-                  Newsletter Sign Up <Arrow dir="out" />
+                <a href={site.newsletterUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-[44px] items-center gap-1">
+                  <span className="draw">Newsletter Sign Up</span> <Arrow dir="out" />
                 </a>
               </li>
             </ul>
@@ -78,8 +78,8 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/20 pt-5 text-[0.8125rem] text-lilac">
           <p>RDRC © {new Date().getFullYear()}</p>
-          <a href="https://www.novusnyc.org/" target="_blank" rel="noopener noreferrer" className="draw py-1 text-[#F6B78D]">
-            Made by Novus
+          <a href="https://novusnyc.org" target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center text-[#F6B78D]">
+            <span className="draw">Made by Novus</span>
           </a>
         </div>
       </div>

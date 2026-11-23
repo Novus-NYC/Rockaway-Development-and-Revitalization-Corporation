@@ -64,7 +64,7 @@ export default function Header() {
   const trigger = (key: PanelKey, label: string, links: NavLink[]) => (
     <button
       type="button"
-      className="nav-trigger draw flex items-center gap-1.5 py-2"
+      className="nav-trigger draw flex min-h-[44px] items-center gap-1.5"
       aria-expanded={open === key}
       aria-controls={`panel-${key}`}
       data-active={within(pathname, links) || undefined}
@@ -81,18 +81,18 @@ export default function Header() {
     <>
       {/* Utility strip: scrolls away with the page */}
       <div className="bg-violet text-paper">
-        <div className="wrap flex min-h-9 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1.5 text-[0.8125rem] leading-snug">
-          <Link href={site.announcement.href} className="group py-1 text-lilac transition-colors hover:text-paper">
+        <div className="wrap flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[0.8125rem] leading-snug">
+          <Link href={site.announcement.href} className="group inline-flex min-h-[44px] items-center gap-1.5 text-lilac transition-colors hover:text-paper">
             <span className="draw">{site.announcement.text}</span> <Arrow />
           </Link>
           <div className="hidden items-center gap-5 lg:flex">
-            <a href={site.phone.href} className="draw tabular py-1">{site.phone.label}</a>
-            <a href={`mailto:${site.email}`} className="draw py-1">{site.email}</a>
-            <a href={site.newsletterUrl} target="_blank" rel="noopener noreferrer" className="draw py-1">Newsletter Sign Up</a>
-            <ul className="flex items-center gap-1">
+            <a href={site.phone.href} className="draw tabular inline-flex min-h-[44px] items-center">{site.phone.label}</a>
+            <a href={`mailto:${site.email}`} className="draw inline-flex min-h-[44px] items-center">{site.email}</a>
+            <a href={site.newsletterUrl} target="_blank" rel="noopener noreferrer" className="draw inline-flex min-h-[44px] items-center">Newsletter Sign Up</a>
+            <ul className="-mr-3 flex items-center">
               {site.social.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`RDRC on ${s.label}`} className="grid size-7 place-items-center text-lilac transition-colors hover:text-paper">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`RDRC on ${s.label}`} className="grid size-11 place-items-center text-lilac transition-colors hover:text-paper">
                     <SocialIcon name={s.label} />
                   </a>
                 </li>
@@ -107,10 +107,10 @@ export default function Header() {
         ref={bar}
         className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled || open ? "shadow-[0_1px_0_var(--line)]" : ""}`}
       >
-        <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href="/" className="brand flex shrink-0 items-center gap-3" aria-label={`${site.name}, home`}>
+        <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-6">
+          <Link href="/" className="brand flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${site.name}, home`}>
             <Image src="/media/2018/09/rdrc-logo.webp" alt="" width={112} height={112} loading="eager" className="brand__mark size-12 sm:size-[3.25rem]" />
-            <span className="font-display text-[0.9375rem] leading-[1.15] text-violet max-[350px]:hidden">
+            <span className="font-display text-[0.875rem] leading-[1.15] text-violet max-[340px]:hidden sm:text-[0.9375rem]">
               <span className="brand__name draw">
               Rockaway Development &amp;
               <br />
@@ -123,15 +123,15 @@ export default function Header() {
             {trigger("areas", "Areas of focus", areas)}
             {trigger("seqbi", "SEQBI", seqbiNav)}
             {trigger("about", "About Us", aboutNav)}
-            <Link href="/rdrcnews/" className="draw py-2" aria-current={pathname.startsWith("/rdrcnews") ? "page" : undefined}>RDRC News</Link>
-            <Link href="/our-supporters/" className="draw py-2" aria-current={current("/our-supporters/")}>Our Supporters</Link>
-            <Link href="/contact-us/" className="draw py-2" aria-current={current("/contact-us/")}>Contact Us</Link>
+            <Link href="/rdrcnews/" className="draw flex min-h-[44px] items-center" aria-current={pathname.startsWith("/rdrcnews") ? "page" : undefined}>RDRC News</Link>
+            <Link href="/our-supporters/" className="draw flex min-h-[44px] items-center" aria-current={current("/our-supporters/")}>Our Supporters</Link>
+            <Link href="/contact-us/" className="draw flex min-h-[44px] items-center" aria-current={current("/contact-us/")}>Contact Us</Link>
             <Link href={site.donateUrl} className="btn ml-1">Donate Now</Link>
           </nav>
 
           <button
             type="button"
-            className="group flex h-11 items-center gap-3 text-[0.9375rem] font-medium text-violet nav:hidden"
+            className="group flex h-11 shrink-0 items-center gap-2.5 text-[0.9375rem] font-medium text-violet nav:hidden"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}

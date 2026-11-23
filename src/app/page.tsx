@@ -3,10 +3,13 @@ import Link from "next/link"
 import EventsCalendar from "@/lib/components/events-calendar"
 import HeroSequence from "@/lib/components/hero-sequence"
 import { Arrow, Seal } from "@/lib/components/icons"
+import { Rich } from "@/lib/components/rich"
 import Words from "@/lib/components/words"
 import { events } from "@/data/events"
 import { areas, site } from "@/data/site"
+import { posts, shortDate, type Block, type Inline } from "@/lib/content"
 import { media } from "@/lib/media"
+import about from "@/content/pages/about-us.json"
 
 // The four captioned photographs from the rdrc.org home page.
 const slides = [
@@ -16,68 +19,111 @@ const slides = [
   { src: "/media/2019/04/home-slider-04.jpg", caption: "2nd Annual Rockaways Caribbean Carnival Parade Co-Sponsored by RDRC - August 2018" },
 ].map((s) => ({ ...media(s.src), caption: s.caption }))
 
-// The four photographs rdrc.org uses for its areas of focus (full-size originals, cropped by CSS;
-// `focus` is the point of each picture the crop keeps).
+// One photograph per area of focus, from RDRC's own pages. `focus` is the point the crop keeps.
 const areaImages: Record<string, { src: string; alt: string; focus: string }> = {
-  "/youth-services/": { src: "/media/home/area-youth-services.jpg", alt: "Young performers on stage at an RDRC event", focus: "50% 50%" },
-  "/workforce-development/": { src: "/media/home/area-workforce-development.webp", alt: "A student at a computer in the learning lab", focus: "50% 60%" },
+  "/youth-services/": { src: "/media/2019/10/IMG_9341.jpg", alt: "Young people from the summer program standing together on the grass by the Rockaway dunes", focus: "45% 45%" },
+  "/workforce-development/": { src: "/media/home/area-workforce-development.webp", alt: "A student at a computer in the learning lab", focus: "50% 45%" },
   "/neighborhood-preservation/": { src: "/media/home/area-neighborhood-preservation.jpg", alt: "A housing workshop in session", focus: "50% 50%" },
-  "/commercial-revitalization/": { src: "/media/home/area-commercial-revitalization.jpg", alt: "A commercial building on a Downtown Far Rockaway corner", focus: "50% 50%" },
+  "/commercial-revitalization/": { src: "/media/home/area-commercial-revitalization.jpg", alt: "A commercial building on a Downtown Far Rockaway corner", focus: "50% 40%" },
 }
 
+// The areas sit like banners at different heights: big and wide, then tall and lower, and back.
+const areaLayout = [
+  { cls: "lg:col-span-7", ratio: "aspect-[4/3]" },
+  { cls: "lg:col-span-5 lg:mt-[clamp(6rem,14vw,13rem)]", ratio: "aspect-[4/5]" },
+  { cls: "lg:col-span-5 lg:-mt-[clamp(4rem,13vw,12rem)]", ratio: "aspect-[4/5]" },
+  { cls: "lg:col-span-7 lg:mt-[clamp(3rem,8vw,8rem)]", ratio: "aspect-[4/3]" },
+]
+
+const plaza = media("/media/2019/05/contact-us-header.jpg")
 const dycd = media("/media/2019/05/NYC-DYCDLogo.webp")
 
+// The About Us story, verbatim from the About page.
+const story = (about as Block[]).find((b): b is { t: "p"; c: Inline[] } => b.t === "p")!
+
+// The latest posts, one per flyer (the gala was announced twice with the same flyer).
+const latest = posts.filter((p, i, all) => all.findIndex((q) => (q.image ?? q.slug) === (p.image ?? p.slug)) === i).slice(0, 4)
+
 export default function HomePage() {
+  const [lead, ...rest] = latest
+  const leadImg = lead.image ? media(lead.image) : null
   return (
     <>
-      <section className="relative overflow-clip">
-        <Seal className="hero-seal pointer-events-none absolute -right-[9vw] -top-[13vw] w-[54vw] max-w-[50rem] text-mist max-lg:-right-[38vw] max-lg:-top-[20vw] max-lg:w-[120vw]" />
-        <div className="wrap grid12 relative items-end gap-y-10 pb-[var(--s-normal)] pt-[clamp(2.5rem,6vw,6rem)]">
-          <div className="col-span-12 lg:col-span-7 lg:pb-[clamp(1rem,3vw,3.5rem)]">
-            <h1 className="t-label" data-intro>
-              {site.name}
-            </h1>
-            <blockquote className="mt-5 lg:mt-7">
-              <p className="t-display -indent-[0.42em] pl-[0.42em] lg:pl-0" data-intro="words" style={{ "--i": 1 } as React.CSSProperties}>
-                <Words text="“Our goal is to revitalize our community by investing in its most precious resource, people…”" />
-              </p>
-              <footer className="mt-6 flex items-center gap-4 text-[1.0625rem]" data-intro style={{ "--i": 2 } as React.CSSProperties}>
-                <span aria-hidden="true" className="h-px w-10 bg-brass" />
-                <cite className="not-italic">Kevin Alexander, President &amp; CEO</cite>
-              </footer>
-            </blockquote>
-          </div>
-          <div className="col-span-12 lg:col-span-5">
-            <HeroSequence slides={slides} />
+      {/* 1. The name, lettered at street scale on the seal's violet. The photographs hang off
+          the bottom of the band onto the paper below. */}
+      <section className="home-hero relative overflow-clip text-paper">
+        <Seal className="hero-seal pointer-events-none absolute -right-[14vw] -top-[10vw] w-[60vw] max-w-[56rem] text-[#36196b] max-lg:-right-[45vw] max-lg:top-[2rem] max-lg:w-[120vw]" />
+        <div className="wrap relative pt-[clamp(2rem,5vw,4.5rem)]">
+          <h1 className="font-display" data-intro="words">
+            <span className="block text-[clamp(4.25rem,18.6vw,17rem)] leading-[0.82] tracking-[-0.045em] text-brass-light max-[389px]:text-[4rem]">
+              <Words text="Rockaway" />
+            </span>
+            <span className="mt-[clamp(0.75rem,1.6vw,1.5rem)] block max-w-[17em] text-[clamp(1.625rem,0.9rem+2.9vw,3.875rem)] leading-[1.02] tracking-[-0.025em]">
+              <Words text="Development & Revitalization Corporation" start={1} />
+            </span>
+          </h1>
+
+          <div className="grid12 mt-[clamp(2.25rem,5vw,4.5rem)] items-start gap-y-10">
+            <div className="col-span-12 lg:col-span-5 lg:pr-4" data-intro style={{ "--i": 2 } as React.CSSProperties}>
+              <blockquote>
+                <p className="serif-italic text-[clamp(1.5rem,1.05rem+1.5vw,2.5rem)] leading-[1.14] tracking-[-0.012em]">
+                  &ldquo;Our goal is to revitalize our community by investing in its most precious resource, people&hellip;&rdquo;
+                </p>
+                <footer className="mt-5 flex items-center gap-4">
+                  <span aria-hidden="true" className="h-px w-10 bg-brass-light" />
+                  <cite className="not-italic text-lilac">Kevin Alexander, President &amp; CEO</cite>
+                </footer>
+              </blockquote>
+              <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <Link href="/contact-us/" className="btn btn--light">
+                  Contact Us <Arrow />
+                </Link>
+                <a href={site.phone.href} className="link tabular inline-flex min-h-[44px] items-center text-[1.0625rem]">
+                  {site.phone.label}
+                </a>
+              </div>
+            </div>
+            <div className="col-span-12 lg:col-span-7">
+              <HeroSequence slides={slides} />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Areas of focus: four photographs across, each with the name of its area. All four are
-          in view together; nothing is pinned. */}
-      <section className="areas bg-violet text-paper" aria-labelledby="areas-heading">
-        <div className="wrap py-[var(--s-normal)]">
-          <h2 id="areas-heading" className="t-h2 !text-paper" data-reveal="wipe">
+      {/* 2. Areas of focus: four big photographs set at different heights, each name lettered on
+          a plate that overlaps the photograph's lower edge. */}
+      <section className="bg-paper pb-[var(--s-open)] pt-[var(--s-normal)]" aria-labelledby="areas-heading">
+        <div className="wrap">
+          <h2 id="areas-heading" className="t-h1" data-reveal="wipe">
             <span className="wipe">Areas of focus</span>
           </h2>
-          <ul className="areas__list">
+          <ul className="grid12 mt-[clamp(2.5rem,5vw,4.5rem)] gap-y-[clamp(3rem,6vw,4rem)]">
             {areas.map((a, i) => {
               const { src, alt, focus } = areaImages[a.href]
               const img = media(src)
-              const [first, ...rest] = a.label.split(" ")
+              const l = areaLayout[i]
               return (
-                <li key={a.href} style={{ "--i": i } as React.CSSProperties}>
-                  <Link href={a.href} className="area group">
-                    <span className="area__photo unmask">
-                      <Image src={img.src} alt={alt} width={img.w} height={img.h} sizes="(min-width: 900px) 23vw, 46vw" style={{ objectPosition: focus }} />
+                <li key={a.href} className={`col-span-12 sm:col-span-6 ${l.cls}`}>
+                  <Link href={a.href} className="plate-link group block">
+                    <span className={`unmask block ${l.ratio}`}>
+                      <Image src={img.src} alt={alt} width={img.w} height={img.h} sizes="(min-width: 1024px) 56vw, (min-width: 640px) 46vw, 92vw" style={{ objectPosition: focus }} />
                     </span>
-                    <span className="area__foot">
-                      <span className="area__name font-display">
-                        <span>{first}</span> <span>{rest.join(" ")}</span>
-                      </span>
-                      <Arrow className="area__arrow" />
+                    <span className="plate">
+                      <span className="plate__name">{a.label}</span>
+                      <Arrow className="plate__arrow" />
                     </span>
                   </Link>
+                  {a.children?.length ? (
+                    <ul className="mt-3 flex flex-wrap gap-x-6 text-[0.9375rem] text-muted">
+                      {a.children.map((c) => (
+                        <li key={c.href}>
+                          <Link href={c.href} className="draw inline-flex min-h-[44px] items-center hover:text-violet">
+                            {c.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               )
             })}
@@ -85,7 +131,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-mist" aria-labelledby="events-heading">
+      {/* 3. Since 1978, on the brass's light gold. The plaza photograph breaks out of the band. */}
+      <section className="relative z-10 bg-brass-light text-violet" aria-labelledby="about-heading">
+        <div className="wrap grid12 items-center gap-y-12 pt-[var(--s-normal)] lg:pb-[var(--s-normal)]">
+          <div className="col-span-12 lg:col-span-6">
+            <p className="tabular font-display text-[clamp(5.5rem,2rem+13vw,14rem)] leading-[0.78] tracking-[-0.05em]" data-reveal>
+              {site.founded}
+            </p>
+            <h2 id="about-heading" className="t-h2 mt-6" data-reveal>
+              About Us
+            </h2>
+            <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-[1.65] text-ink" data-reveal>
+              <Rich c={story.c} />
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3" data-reveal>
+              <Link href="/about-us/" className="btn">
+                About Us <Arrow />
+              </Link>
+              <Link href="/about-us/our-history/" className="group link inline-flex min-h-[44px] items-center gap-2 font-medium">
+                Our History <Arrow />
+              </Link>
+            </div>
+          </div>
+          <figure className="col-span-12 -mx-[var(--margin)] sm:mx-0 lg:col-span-6 lg:-mt-[calc(var(--s-normal)+clamp(3rem,6vw,6rem))]">
+            <span className="unmask block aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
+              <Image src={plaza.src} alt="A crowd at a summer festival on the plaza: rows of chairs, vendor tents and trees" width={plaza.w} height={plaza.h} sizes="(min-width: 1024px) 44vw, 100vw" style={{ objectPosition: "38% 50%" }} />
+            </span>
+          </figure>
+        </div>
+      </section>
+
+      {/* 4. The latest news, as a ledger: the newest with its flyer, the rest as lines. */}
+      <section className="bg-mist pb-[var(--s-normal)] pt-[var(--s-normal)]" aria-labelledby="news-heading">
+        <div className="wrap">
+          <div className="grid12 items-end gap-y-4">
+            <h2 id="news-heading" className="t-h1 col-span-12 lg:col-span-6" data-reveal="wipe">
+              <span className="wipe">RDRC News</span>
+            </h2>
+            <div className="col-span-12 lg:col-span-6 lg:text-right">
+              <Link href="/rdrcnews/" className="group link inline-flex min-h-[44px] items-center gap-2 font-medium text-violet">
+                All {posts.length} posts <Arrow />
+              </Link>
+            </div>
+          </div>
+          <div className="grid12 mt-[clamp(2rem,4vw,3.5rem)] gap-y-10">
+            <Link href={`/rdrcnews/${lead.slug}/`} className="group col-span-12 grid content-start gap-5 sm:grid-cols-2 lg:col-span-6 lg:grid-cols-1" data-reveal>
+              {leadImg ? (
+                <span className="frame block aspect-[4/3] bg-white">
+                  <Image src={leadImg.src} alt="" width={leadImg.w} height={leadImg.h} sizes="(min-width: 1024px) 44vw, (min-width: 640px) 46vw, 92vw" className="transition-[scale] duration-700 ease-restore group-hover:scale-[1.03]" style={{ objectFit: "contain" }} />
+                </span>
+              ) : null}
+              <span>
+                <span className="t-label tabular">{shortDate(lead.date)}, {lead.date.slice(0, 4)}</span>
+                <span className="mt-2 block font-display text-[clamp(1.75rem,1.2rem+1.8vw,3rem)] leading-[1.04] tracking-[-0.02em] text-violet">
+                  <span className="draw">{lead.title}</span>
+                </span>
+                {lead.excerpt ? <span className="clamp-2 mt-3 block text-muted">{lead.excerpt}</span> : null}
+              </span>
+            </Link>
+            <ul className="col-span-12 border-b border-line-strong lg:col-span-5 lg:col-start-8">
+              {rest.map((p, i) => (
+                <li key={p.slug} className="border-t border-line-strong" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  <Link href={`/rdrcnews/${p.slug}/`} className="group grid gap-1.5 py-6">
+                    <span className="t-label tabular">{shortDate(p.date)}, {p.date.slice(0, 4)}</span>
+                    <span className="t-h3">
+                      <span className="draw">{p.title}</span>
+                    </span>
+                    {p.excerpt ? <span className="clamp-2 text-[0.9375rem] text-muted">{p.excerpt}</span> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Events (the calendar only once there are events to show), then the funders and
+          equal-opportunity notice. */}
+      <section className="bg-paper" aria-labelledby="events-heading">
         <div className="wrap grid12 gap-y-6 py-[var(--s-normal)]">
           <div className="col-span-12 lg:col-span-4">
             <h2 id="events-heading" className="t-h2" data-reveal="wipe">
@@ -93,14 +216,16 @@ export default function HomePage() {
             </h2>
           </div>
           <div className="col-span-12 lg:col-span-8" data-reveal>
-            <EventsCalendar events={events} />
+            {events.length ? (
+              <EventsCalendar events={events} />
+            ) : (
+              <p className="border-t border-line-strong pt-5 font-display text-[clamp(1.5rem,1.1rem+1.2vw,2.25rem)] leading-tight text-muted">No Events</p>
+            )}
           </div>
         </div>
       </section>
 
-      {/* The funders and equal-opportunity notice. On rdrc.org this was a small picture of text;
-          here it is text, with the one logo the site has a clean copy of. */}
-      <section className="border-t border-line" aria-label="Equal opportunity notice">
+      <section className="border-t border-line bg-paper" aria-label="Equal opportunity notice">
         <div className="wrap grid12 items-center gap-y-6 py-[var(--s-tight)]">
           <div className="col-span-12 flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-5" data-reveal>
             <span className="shrink-0 bg-white p-3 shadow-[inset_0_0_0_1px_var(--line)]">
@@ -116,7 +241,19 @@ export default function HomePage() {
               <strong className="font-semibold text-violet">RDRC is an equal opportunity organization/program.</strong> Auxiliary aids and services are available upon request to individuals with disabilities.
             </p>
             <p className="tabular mt-2 text-muted">
-              <span className="whitespace-nowrap">TTY: <a href={site.tty.href} className="link">1-800-662-1220</a></span> / <span className="whitespace-nowrap">Voice Relay: <a href={site.voiceRelay.href} className="link">1-800-421-1220</a></span>
+              <span className="whitespace-nowrap">
+                TTY:{" "}
+                <a href={site.tty.href} className="link inline-block py-2">
+                  1-800-662-1220
+                </a>
+              </span>{" "}
+              /{" "}
+              <span className="whitespace-nowrap">
+                Voice Relay:{" "}
+                <a href={site.voiceRelay.href} className="link inline-block py-2">
+                  1-800-421-1220
+                </a>
+              </span>
             </p>
           </div>
         </div>

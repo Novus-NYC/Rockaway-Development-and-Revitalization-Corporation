@@ -72,24 +72,26 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   return (
     <article>
-      <header className="wrap grid12 pb-[var(--s-tight)] pt-[clamp(2.25rem,5vw,4.5rem)]">
+      <header className="page-band text-paper">
+        <div className="wrap grid12 pb-[clamp(2.75rem,5vw,4.5rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
         <div className="col-span-12 lg:col-span-10">
           <p className="t-label flex flex-wrap gap-x-2" data-intro>
-            <Link href="/rdrcnews/" className="draw -my-1.5 inline-block py-1.5">RDRC News</Link>
-            <span aria-hidden="true" className="text-muted">/</span>
+            <Link href="/rdrcnews/" className="-my-3 inline-flex min-h-[44px] items-center"><span className="draw">RDRC News</span></Link>
+            <span aria-hidden="true" className="opacity-70">/</span>
             <time dateTime={post.date} className="tabular">{longDate(post.date)}</time>
           </p>
           <h1
-            className={`mt-4 font-display leading-[1.05] tracking-[-0.02em] text-violet ${long ? "text-[clamp(1.75rem,1.25rem+2vw,3rem)]" : "text-[clamp(2.125rem,1.3rem+3.2vw,4rem)]"}`}
+            className={`mt-4 font-display leading-[1.05] tracking-[-0.028em] text-paper ${long ? "text-[clamp(1.875rem,1.2rem+2.6vw,3.5rem)]" : "text-[clamp(2.375rem,1.2rem+4.4vw,5.5rem)] leading-[0.98]"}`}
             data-intro="words"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             <Words text={post.title} />
           </h1>
         </div>
+        </div>
       </header>
 
-      <div className="wrap grid12 gap-y-8 border-t border-line pb-[var(--s-normal)] pt-[var(--s-tight)]">
+      <div className="wrap grid12 gap-y-8 pb-[var(--s-normal)] pt-[var(--s-tight)]">
         {post.image ? (
           <div className="col-span-12 lg:order-2 lg:col-span-5 lg:col-start-8">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">

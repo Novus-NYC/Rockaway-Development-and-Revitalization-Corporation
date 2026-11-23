@@ -44,7 +44,7 @@ export default function Page() {
                       </p>
                       <p className="tabular mt-3 grid gap-0.5 text-[0.9375rem]">
                         {p.email ? (
-                          <a href={`mailto:${p.email}`} className="link justify-self-start">{p.email}</a>
+                          <a href={`mailto:${p.email}`} className="link justify-self-start py-2.5">{p.email}</a>
                         ) : null}
                         <span>
                           <a href={site.phone.href} className="link">{site.phone.label}</a>

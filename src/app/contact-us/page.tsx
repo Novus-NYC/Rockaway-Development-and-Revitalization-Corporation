@@ -34,11 +34,11 @@ export default function Page() {
 
           <dl className="tabular mt-10 max-w-[30rem] border-b border-line">
             {[
-              { k: "Telephone", v: <a href={site.phone.href} className="link">{site.phone.label}</a> },
+              { k: "Telephone", v: <a href={site.phone.href} className="link inline-block py-2.5">{site.phone.label}</a> },
               { k: "Fax", v: site.fax },
-              { k: "Email", v: <a href={`mailto:${site.email}`} className="link">{site.email}</a> },
+              { k: "Email", v: <a href={`mailto:${site.email}`} className="link inline-block py-2.5">{site.email}</a> },
             ].map((r) => (
-              <div key={r.k} className="grid grid-cols-[7.5rem_1fr] items-baseline border-t border-line py-4">
+              <div key={r.k} className="grid grid-cols-[7.5rem_1fr] items-baseline border-t border-line py-2.5">
                 <dt className="t-label">{r.k}</dt>
                 <dd className="t-h3">{r.v}</dd>
               </div>
@@ -50,10 +50,10 @@ export default function Page() {
           </p>
           <dl className="tabular mt-6 max-w-[30rem] border-b border-line">
             {[
-              { k: "TTY", v: <a href="tel:+18006621220" className="link">1-800-662-1220</a> },
-              { k: "Voice Replay", v: <a href="tel:+18004211220" className="link">1-800-421-1220</a> },
+              { k: "TTY", v: <a href="tel:+18006621220" className="link inline-block py-2.5">1-800-662-1220</a> },
+              { k: "Voice Replay", v: <a href="tel:+18004211220" className="link inline-block py-2.5">1-800-421-1220</a> },
             ].map((r) => (
-              <div key={r.k} className="grid grid-cols-[7.5rem_1fr] items-baseline border-t border-line py-4">
+              <div key={r.k} className="grid grid-cols-[7.5rem_1fr] items-baseline border-t border-line py-2.5">
                 <dt className="t-label">{r.k}</dt>
                 <dd className="t-h3">{r.v}</dd>
               </div>

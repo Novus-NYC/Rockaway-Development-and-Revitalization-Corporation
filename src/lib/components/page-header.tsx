@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { media } from "@/lib/media"
 import Photo from "./photo"
 import Words from "./words"
 
@@ -13,48 +14,65 @@ type Props = {
   children?: React.ReactNode
 }
 
-/** Title block shared by the inner pages: trail, title, optional intro, and the page's own photograph. */
+/** Title block shared by the inner pages: a violet band with the title lettered big, and the
+ *  page's own photograph hanging off the bottom of the band onto the paper below. */
 export default function PageHeader({ title, trail, intro, image, children }: Props) {
+  const long = title.length > 26
+  // Large originals take a tall crop; the small 640px header photographs keep their own shape.
+  const big = image ? media(image.src).w >= 1100 : false
   return (
-    <header className="wrap grid12 items-end gap-y-8 pb-[var(--s-tight)] pt-[clamp(2.25rem,4.5vw,4.5rem)]">
-      <div className={`col-span-12 ${image ? "lg:col-span-8" : "lg:col-span-9"}`}>
-        {trail?.length ? (
-          <p className="t-label flex flex-wrap gap-x-2" data-intro>
-            {trail.map((c, i) => (
-              <span key={c.label} className="flex gap-x-2">
-                {c.href ? <Link href={c.href} className="draw -my-1.5 inline-block py-1.5">{c.label}</Link> : c.label}
-                {i < trail.length - 1 ? <span aria-hidden="true" className="text-muted">/</span> : null}
-              </span>
-            ))}
-          </p>
-        ) : null}
-        <h1 className="t-h1 mt-4" data-intro="words" style={{ "--i": 1 } as React.CSSProperties}>
-          <Words text={title} />
-        </h1>
-        {intro ? (
-          <div className="t-lede mt-6 max-w-[40rem] text-ink" data-intro style={{ "--i": 2 } as React.CSSProperties}>
-            {intro}
-          </div>
-        ) : null}
-        {children ? (
-          <div className="mt-7" data-intro style={{ "--i": 3 } as React.CSSProperties}>
-            {children}
-          </div>
+    <header className="page-band text-paper" data-hang={image ? "" : undefined}>
+      <div className={`wrap grid12 items-end gap-y-10 pt-[clamp(2.5rem,6vw,5.5rem)] ${image ? "" : "pb-[clamp(3rem,6vw,5.5rem)]"}`}>
+        <div className={`col-span-12 ${image ? "lg:col-span-7 lg:pb-[calc(var(--hang)+clamp(2rem,4vw,3.5rem))]" : "lg:col-span-11"}`}>
+          {trail?.length ? (
+            <p className="t-label flex flex-wrap gap-x-2" data-intro>
+              {trail.map((c, i) => (
+                <span key={c.label} className="flex items-center gap-x-2">
+                  {c.href ? (
+                    <Link href={c.href} className="-my-3 inline-flex min-h-[44px] items-center">
+                      <span className="draw">{c.label}</span>
+                    </Link>
+                  ) : (
+                    c.label
+                  )}
+                  {i < trail.length - 1 ? <span aria-hidden="true" className="opacity-70">/</span> : null}
+                </span>
+              ))}
+            </p>
+          ) : null}
+          <h1
+            className="mt-5 font-display text-paper [overflow-wrap:anywhere]"
+            style={{ "--i": 1, fontSize: long ? "var(--t-h1-long)" : "var(--t-h1)", lineHeight: long ? 0.98 : 0.9, letterSpacing: "-0.032em" } as React.CSSProperties}
+            data-intro="words"
+          >
+            <Words text={title} />
+          </h1>
+          {intro ? (
+            <div className="t-lede mt-7 max-w-[40rem] text-paper/90" data-intro style={{ "--i": 2 } as React.CSSProperties}>
+              {intro}
+            </div>
+          ) : null}
+          {children ? (
+            <div className="mt-8" data-intro style={{ "--i": 3 } as React.CSSProperties}>
+              {children}
+            </div>
+          ) : null}
+        </div>
+        {image ? (
+          <Photo
+            src={image.src}
+            alt={image.alt}
+            caption={image.caption}
+            ratio={image.contain ? undefined : big ? "5 / 4" : "3 / 2"}
+            sizes="(min-width: 1024px) 36vw, 92vw"
+            intro
+            parallax
+            contain={image.contain}
+            frameClassName={image.contain ? "bg-white" : big ? "max-lg:!aspect-[3/2]" : ""}
+            className="col-span-12 sm:col-span-9 lg:col-span-5"
+          />
         ) : null}
       </div>
-      {image ? (
-        <Photo
-          src={image.src}
-          alt={image.alt}
-          caption={image.caption}
-          ratio="3 / 2"
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 56vw, 54vw"
-          intro
-          parallax
-          contain={image.contain}
-          className="col-span-10 sm:col-span-7 lg:col-span-4"
-        />
-      ) : null}
     </header>
   )
 }
