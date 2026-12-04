@@ -11,16 +11,37 @@ const fragment = `
   precision mediump float;
   uniform vec2 resolution;
   uniform float time;
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+    float b = fract(sin(dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
+    float c = fract(sin(dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+    float d = fract(sin(dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+  float fbm(vec2 p) {
+    float value = 0.0;
+    float amplitude = 0.5;
+    for (int i = 0; i < 4; i++) {
+      value += amplitude * noise(p);
+      p = mat2(1.6, 1.2, -1.2, 1.6) * p;
+      amplitude *= 0.5;
+    }
+    return value;
+  }
   void main() {
     vec2 uv = gl_FragCoord.xy / resolution;
-    float x = uv.x;
-    float y = uv.y;
-    float wave = y + 0.10 * sin(x * 5.0 + time * 0.25) + 0.045 * sin(x * 11.0 - time * 0.18);
-    float line = pow(1.0 - abs(sin(wave * 32.0)), 18.0);
-    float soft = 0.5 + 0.5 * sin(wave * 8.0 + time * 0.12);
-    float fade = smoothstep(0.05, 0.7, x);
-    vec3 color = mix(vec3(0.42, 0.28, 0.64), vec3(0.87, 0.72, 0.47), line * 0.4);
-    float alpha = fade * (0.12 + soft * 0.10 + line * 0.24);
+    vec2 p = vec2(uv.x * 2.3, uv.y * 1.6);
+    float t = time * 0.035;
+    vec2 flow = vec2(fbm(p + vec2(t, -t)), fbm(p + vec2(4.2, 7.1) + vec2(-t, t)));
+    float ink = fbm(p + 1.8 * flow + vec2(-t, t));
+    float cloud = smoothstep(0.32, 0.68, ink);
+    float highlight = smoothstep(0.54, 0.72, ink);
+    vec3 color = mix(vec3(0.25, 0.14, 0.46), vec3(0.59, 0.40, 0.76), cloud);
+    color = mix(color, vec3(0.79, 0.62, 0.54), highlight * 0.3);
+    float alpha = 0.2 + cloud * 0.35;
     gl_FragColor = vec4(color, alpha);
   }
 `
