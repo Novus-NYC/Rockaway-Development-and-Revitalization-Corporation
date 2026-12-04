@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import PageHeader from "@/lib/components/page-header"
+import ContactForm from "@/lib/components/contact-form"
 import { site } from "@/data/site"
 
 export const metadata: Metadata = {
@@ -62,7 +63,8 @@ export default function Page() {
         </div>
 
         <div className="col-span-12 lg:col-span-6">
-          <div className="frame aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[28rem]">
+          <ContactForm />
+          <div className="frame mt-10 aspect-[4/3] sm:aspect-[3/2]">
             <iframe
               src={site.address.mapEmbed}
               title="Map of Downtown Far Rockaway showing RDRC at 1920 Mott Avenue"
