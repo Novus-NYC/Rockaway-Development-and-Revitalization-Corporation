@@ -1,16 +1,16 @@
 import localFont from "next/font/local"
 
-// Zodiak and Switzer (Fontshare, free for commercial use), self-hosted from src/fonts.
+// Fraunces and Switzer are self-hosted from src/fonts.
 // The upright cuts are preloaded; the italics load only on pages that set italic text.
-export const zodiak = localFont({
-  src: [{ path: "../fonts/zodiak-400-normal.woff2", weight: "400", style: "normal" }],
-  variable: "--font-zodiak",
+export const fraunces = localFont({
+  src: [{ path: "../fonts/fraunces-600-normal.woff2", weight: "400", style: "normal" }],
+  variable: "--font-fraunces",
   display: "swap",
 })
 
-export const zodiakItalic = localFont({
-  src: [{ path: "../fonts/zodiak-400-italic.woff2", weight: "400", style: "italic" }],
-  variable: "--font-zodiak-italic",
+export const frauncesItalic = localFont({
+  src: [{ path: "../fonts/fraunces-500-italic.woff2", weight: "400", style: "italic" }],
+  variable: "--font-fraunces-italic",
   display: "swap",
   preload: false,
 })

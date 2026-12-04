@@ -126,28 +126,28 @@
 
   /* -------------------------------------------------------------- type */
   .t-display {
-    font-family: var(--font-zodiak), Georgia, serif;
+    font-family: var(--font-fraunces), Georgia, serif;
     font-size: var(--t-display);
     line-height: 0.9;
     letter-spacing: -0.036em;
     color: var(--violet);
   }
   .t-h1 {
-    font-family: var(--font-zodiak), Georgia, serif;
+    font-family: var(--font-fraunces), Georgia, serif;
     font-size: var(--t-h1);
     line-height: 0.94;
     letter-spacing: -0.032em;
     color: var(--violet);
   }
   .t-h2 {
-    font-family: var(--font-zodiak), Georgia, serif;
+    font-family: var(--font-fraunces), Georgia, serif;
     font-size: var(--t-h2);
     line-height: 1.02;
     letter-spacing: -0.024em;
     color: var(--violet);
   }
   .t-h3 {
-    font-family: var(--font-zodiak), Georgia, serif;
+    font-family: var(--font-fraunces), Georgia, serif;
     font-size: var(--t-h3);
     line-height: 1.2;
     letter-spacing: -0.008em;
@@ -158,7 +158,7 @@
   .t-h1 em,
   .t-h2 em,
   .t-h3 em {
-    font-family: var(--font-zodiak-italic), var(--font-zodiak), Georgia, serif;
+    font-family: var(--font-fraunces-italic), var(--font-fraunces), Georgia, serif;
     font-style: italic;
   }
   .t-lede {
@@ -866,7 +866,7 @@ a:focus-visible > .arrow--left,
     margin-block: 2em;
     padding-left: 1.25rem;
     border-left: 2px solid var(--brass);
-    font-family: var(--font-zodiak-italic), var(--font-zodiak), Georgia, serif;
+    font-family: var(--font-fraunces-italic), var(--font-fraunces), Georgia, serif;
     font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
     font-style: italic;
     line-height: 1.32;
@@ -1415,7 +1415,7 @@ html[data-nav] .hero-seq__frame::after {
   transition: background-position 0.6s var(--ease);
 }
 .plate__name {
-  font-family: var(--font-zodiak), Georgia, serif;
+  font-family: var(--font-fraunces), Georgia, serif;
   font-size: clamp(2rem, 1rem + 3.4vw, 4.5rem);
   line-height: 0.94;
   letter-spacing: -0.03em;

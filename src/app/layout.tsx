@@ -4,7 +4,7 @@ import Curtain from "@/lib/components/curtain"
 import Header from "@/lib/components/header"
 import Motion from "@/lib/components/motion"
 import { site } from "@/data/site"
-import { switzer, switzerItalic, zodiak, zodiakItalic } from "./fonts"
+import { switzer, switzerItalic, fraunces, frauncesItalic } from "./fonts"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${zodiak.variable} ${zodiakItalic.variable} ${switzer.variable} ${switzerItalic.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fraunces.variable} ${frauncesItalic.variable} ${switzer.variable} ${switzerItalic.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: flags }} />
       </head>

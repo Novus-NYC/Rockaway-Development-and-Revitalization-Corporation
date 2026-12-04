@@ -15,7 +15,7 @@ const config: Config = {
         line: { DEFAULT: "var(--line)", strong: "var(--line-strong)" },
       },
       fontFamily: {
-        display: ["var(--font-zodiak)", "Georgia", "Times New Roman", "serif"],
+        display: ["var(--font-fraunces)", "Georgia", "Times New Roman", "serif"],
         sans: ["var(--font-switzer)", "Helvetica Neue", "Arial", "sans-serif"],
       },
       maxWidth: { page: "87.5rem" },
