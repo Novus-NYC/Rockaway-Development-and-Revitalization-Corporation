@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { site, footerNav, footerMore } from "@/data/site"
 import { Arrow, Seal, SocialIcon } from "./icons"
@@ -23,22 +24,27 @@ export default function Footer() {
       </div>
 
       <div className="wrap">
-        <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-6 py-8">
-          <nav aria-label="Footer navigation" className="max-w-4xl">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              {[...footerNav, ...footerMore].map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="inline-flex min-h-[44px] items-center text-sm font-semibold uppercase tracking-wide"><span className="draw">{link.label}</span></Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="grid gap-2 text-sm leading-relaxed sm:text-base">
-            <a className="link break-all" href={`mailto:${site.email}`}>{site.email}</a>
-            <a className="link" href={site.phone.href}>{site.phone.label}</a>
-            <address><a className="link" href={site.address.mapUrl} target="_blank" rel="noreferrer">{site.address.street}, {site.address.city}, {site.address.state} {site.address.zip}</a></address>
-            <p>Fax: {site.fax} · TTY/TDD: <a className="link" href={site.tty.href}>{site.tty.label}</a> · Voice Relay: <a className="link" href={site.voiceRelay.href}>{site.voiceRelay.label}</a></p>
+        <div className="grid gap-8 py-8 lg:grid-cols-12 lg:items-center">
+          <div className="grid gap-6 lg:col-span-9">
+            <nav aria-label="Footer navigation" className="max-w-4xl">
+              <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                {[...footerNav, ...footerMore].map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-flex min-h-[44px] items-center text-sm font-semibold uppercase tracking-wide"><span className="draw">{link.label}</span></Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="grid gap-2 text-sm leading-relaxed sm:text-base">
+              <a className="link break-all" href={`mailto:${site.email}`}>{site.email}</a>
+              <a className="link" href={site.phone.href}>{site.phone.label}</a>
+              <address><a className="link" href={site.address.mapUrl} target="_blank" rel="noreferrer">{site.address.street}, {site.address.city}, {site.address.state} {site.address.zip}</a></address>
+              <p>Fax: {site.fax} · TTY/TDD: <a className="link" href={site.tty.href}>{site.tty.label}</a> · Voice Relay: <a className="link" href={site.voiceRelay.href}>{site.voiceRelay.label}</a></p>
+            </div>
           </div>
+          <Link href="/" aria-label={`${site.name}, home`} className="w-fit rounded-full bg-white p-3 lg:col-span-3 lg:justify-self-end">
+            <Image src="/media/2018/09/rdrc-logo.webp" alt="" width={176} height={176} className="size-24 rounded-full sm:size-32 lg:size-44" />
+          </Link>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/20 py-5 text-sm text-lilac">
           <p>© {new Date().getFullYear()} {site.name}</p>
