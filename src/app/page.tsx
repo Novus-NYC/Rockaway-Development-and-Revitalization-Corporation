@@ -97,7 +97,7 @@ export default function HomePage() {
           <h2 id="areas-heading" className="t-h1" data-reveal="wipe">
             <span className="wipe">Areas of focus</span>
           </h2>
-          <ul className="grid12 mt-[clamp(2.5rem,5vw,4.5rem)] gap-y-[clamp(3rem,6vw,4rem)]">
+          <ul className="grid12 mt-[clamp(2rem,3.5vw,3rem)] gap-y-[clamp(2.5rem,4vw,3.5rem)]">
             {areas.map((a, i) => {
               const { src, alt, focus } = areaImages[a.href]
               const img = media(src)

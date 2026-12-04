@@ -24,7 +24,7 @@ export default function PageHeader({ title, trail, intro, image, children }: Pro
   const big = image ? media(image.src).w >= 1100 : false
   return (
     <header className="page-band text-paper" data-hang={image ? "" : undefined}>
-      <div className={`wrap grid12 items-end gap-y-10 pt-[clamp(2.5rem,6vw,5.5rem)] ${image ? "" : "pb-[clamp(3rem,6vw,5.5rem)]"}`}>
+      <div className={`wrap grid12 items-end gap-y-8 pt-[clamp(2rem,4vw,4rem)] ${image ? "" : "pb-[clamp(2.5rem,4vw,4rem)]"}`}>
         <div className={`col-span-12 ${image ? "lg:col-span-7 lg:pb-[calc(var(--hang)+clamp(2rem,4vw,3.5rem))]" : "lg:col-span-11"}`}>
           {trail?.length ? (
             <p className="t-label flex flex-wrap gap-x-2" data-intro>
