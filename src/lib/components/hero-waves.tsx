@@ -35,7 +35,7 @@ const fragment = `
     vec2 uv = gl_FragCoord.xy / resolution;
     vec2 aspect = vec2(resolution.x / resolution.y, 1.0);
     vec2 p = (uv - 0.5) * aspect * 1.45;
-    float t = time * 0.25;
+    float t = time * 0.19;
     vec2 flow = vec2(
       fbm(p + vec2(t * 0.55, -t * 0.32)),
       fbm(p + vec2(5.2, 1.3) + vec2(-t * 0.38, t * 0.46))
@@ -44,7 +44,7 @@ const fragment = `
       fbm(p + 3.0 * flow + vec2(1.7, 9.2) - t * 0.35),
       fbm(p + 3.0 * flow + vec2(8.3, 2.8) + t * 0.4)
     );
-    float ink = fbm(p * 1.15 + 3.4 * swirl + vec2(t * 0.25, -t * 0.3));
+    float ink = fbm(p * 1.15 + 3.15 * swirl + vec2(t * 0.25, -t * 0.3));
     float cloud = smoothstep(0.3, 0.67, ink);
     float eddies = smoothstep(0.40, 0.78, sin((ink + swirl.x * 0.24) * 13.0) * 0.5 + 0.5);
     float highlight = smoothstep(0.51, 0.69, ink);
