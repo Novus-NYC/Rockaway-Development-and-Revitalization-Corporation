@@ -26,9 +26,7 @@ export const site = {
   voiceRelay: { label: "1.800.421.1220", href: "tel:+18004211220" },
   newsletterUrl:
     "https://visitor.r20.constantcontact.com/manage/optin?v=001f-KEXzn5tO1N9oJq961YEq-GzWV1xAIboWtxqYSZXpq5yO1UUgfaSniqtf1xswR-A8b9vOUVS7HXpQIU0guJvspmnPOyroO7_bzKHe449Dw%3D",
-  // rdrc.org's "Donate Now" pointed back at the home page. Until RDRC supplies a
-  // donation link it leads to the contact page. Change this one line when it exists.
-  donateUrl: "/contact-us/",
+  donateUrl: "/donate/",
   announcement: {
     text: "Resources For Businesses During COVID-19 - See Our Business Resource Center",
     href: "/business-resource-center/",
