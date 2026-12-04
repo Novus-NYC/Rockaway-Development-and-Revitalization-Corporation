@@ -110,7 +110,7 @@ export default function Header() {
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-6">
           <Link href="/" className="brand flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${site.name}, home`}>
             <Image src="/media/2018/09/rdrc-logo.webp" alt="" width={112} height={112} loading="eager" className="brand__mark size-12 sm:size-[3.25rem]" />
-            <span className="font-display text-[0.875rem] leading-[1.15] text-violet max-[340px]:hidden sm:text-[0.9375rem]">
+            <span className="font-sans text-[0.875rem] leading-[1.15] text-violet max-[340px]:hidden sm:text-[0.9375rem]">
               <span className="brand__name draw">
               Rockaway Development &amp;
               <br />
@@ -150,7 +150,7 @@ export default function Header() {
             <ul className="grid grid-cols-4 gap-x-[var(--gutter)]">
               {areas.map((a, i) => (
                 <li key={a.href} style={{ "--i": i } as React.CSSProperties} className="panel-item border-t border-line pt-4">
-                  <Link href={a.href} className="group t-h3 block" aria-current={current(a.href)}>
+                  <Link href={a.href} className="group t-h3 font-sans font-medium block" aria-current={current(a.href)}>
                     <span className="draw">{a.label}</span>
                   </Link>
                   {a.children && (
@@ -169,7 +169,7 @@ export default function Header() {
           <Panel id="panel-seqbi" open={open === "seqbi"}>
             <div className="grid grid-cols-12 gap-x-[var(--gutter)]">
               <div className="panel-item col-span-4 border-t border-line pt-4">
-                <Link href="/seqbi/" className="t-h3 block" aria-current={current("/seqbi/")}>
+                <Link href="/seqbi/" className="t-h3 font-sans font-medium block" aria-current={current("/seqbi/")}>
                   <span className="draw">Southeast Queens Business Incubator</span>
                 </Link>
                 <ul className="mt-3 grid gap-2 text-[0.9375rem] text-muted">
@@ -178,7 +178,7 @@ export default function Header() {
                 </ul>
               </div>
               <div className="panel-item col-span-8 border-t border-line pt-4" style={{ "--i": 1 } as React.CSSProperties}>
-                <Link href="/seqbi/meet-the-fellows/" className="t-h3 block" aria-current={current("/seqbi/meet-the-fellows/")}>
+                <Link href="/seqbi/meet-the-fellows/" className="t-h3 font-sans font-medium block" aria-current={current("/seqbi/meet-the-fellows/")}>
                   <span className="draw">Meet the Fellows</span>
                 </Link>
                 <ul className="mt-3 grid grid-cols-2 gap-x-[var(--gutter)] gap-y-2 text-[0.9375rem] text-muted">
@@ -195,7 +195,7 @@ export default function Header() {
             <ul className="grid grid-cols-5 gap-x-[var(--gutter)]">
               {aboutNav.map((a, i) => (
                 <li key={a.href} style={{ "--i": i } as React.CSSProperties} className="panel-item border-t border-line pt-4">
-                  <Link href={a.href} className="t-h3 block" aria-current={current(a.href)}>
+                  <Link href={a.href} className="t-h3 font-sans font-medium block" aria-current={current(a.href)}>
                     <span className="draw">{a.label}</span>
                   </Link>
                 </li>
@@ -210,7 +210,7 @@ export default function Header() {
         {menuOpen ? (
         <>
         <div className="flex h-[var(--header-h)] items-center justify-between px-[var(--margin)]">
-          <span className="font-display text-lg text-violet">Menu</span>
+          <span className="font-sans text-lg text-violet">Menu</span>
           <button type="button" className="flex h-11 items-center gap-3 text-[0.9375rem] font-medium text-violet" onClick={() => menu.current?.close()}>
             Close
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.2" fill="none" /></svg>
@@ -280,7 +280,7 @@ function MenuGroup({ title, children }: { title: string; children: React.ReactNo
 function MenuLink({ link, pathname }: { link: NavLink; pathname: string }) {
   return (
     <li>
-      <Link href={link.href} className="block py-1.5 font-display text-[1.375rem] leading-tight text-violet" aria-current={same(pathname, link.href) ? "page" : undefined}>
+      <Link href={link.href} className="block py-1.5 font-sans text-[1.375rem] leading-tight text-violet" aria-current={same(pathname, link.href) ? "page" : undefined}>
         {link.label}
       </Link>
       {link.children && (
