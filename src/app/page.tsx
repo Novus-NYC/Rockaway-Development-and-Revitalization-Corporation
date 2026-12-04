@@ -218,36 +218,44 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-paper" aria-label="Equal opportunity notice">
-        <div className="wrap grid12 items-center gap-y-6 py-[var(--s-tight)]">
-          <div className="col-span-12 flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-5" data-reveal>
-            <span className="shrink-0 bg-white p-3 shadow-[inset_0_0_0_1px_var(--line)]">
-              <Image src={dycd.src} alt="NYC Department of Youth & Community Development" width={Math.round((72 * dycd.w) / dycd.h)} height={72} className="h-[4.5rem] w-auto" />
-            </span>
-            <ul className="t-label flex flex-wrap gap-x-6 gap-y-1">
-              <li>Workforce Connect</li>
-              <li>Learn &amp; Earn</li>
-            </ul>
+      <section className="border-t border-line bg-mist" aria-labelledby="opportunity-heading">
+        <div className="wrap py-[var(--s-normal)]">
+          <div className="grid12 items-start gap-y-8">
+            <div className="col-span-12 lg:col-span-5" data-reveal>
+              <p className="t-label">Opportunity for our community</p>
+              <h2 id="opportunity-heading" className="t-h2 mt-3 max-w-[12em]">Building pathways to work and learning.</h2>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <span className="shrink-0 bg-white p-3 shadow-[inset_0_0_0_1px_var(--line)]">
+                  <Image src={dycd.src} alt="NYC Department of Youth & Community Development" width={Math.round((72 * dycd.w) / dycd.h)} height={72} className="h-[4.5rem] w-auto" />
+                </span>
+                <ul className="t-label flex flex-wrap gap-x-5 gap-y-2">
+                  <li>Workforce Connect</li>
+                  <li>Learn &amp; Earn</li>
+                </ul>
+              </div>
+            </div>
+            <div className="col-span-12 grid gap-6 sm:grid-cols-2 lg:col-span-7" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+              <div className="border-t border-line-strong pt-4">
+                <h3 className="t-h3">Youth learning &amp; experience</h3>
+                <p className="mt-3 text-muted">Youth Leaders Learn &amp; Earn helps high school students prepare for life after graduation through workshops, community service, field trips and internships.</p>
+                <Link href="/youth-services/#rockaway-youth-leaders-learn-and-earn-program" className="link mt-4 inline-flex min-h-[44px] items-center gap-2 font-medium text-violet">Explore youth services <Arrow /></Link>
+              </div>
+              <div className="border-t border-line-strong pt-4">
+                <h3 className="t-h3">Workforce development</h3>
+                <p className="mt-3 text-muted">RDRC offers job readiness training, employment placement assistance and computer skills training for local residents.</p>
+                <Link href="/workforce-development/" className="link mt-4 inline-flex min-h-[44px] items-center gap-2 font-medium text-violet">Explore workforce services <Arrow /></Link>
+              </div>
+            </div>
           </div>
-          <div className="col-span-12 lg:col-span-7" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-            <p className="max-w-[40rem]">
-              <strong className="font-semibold text-violet">RDRC is an equal opportunity organization/program.</strong> Auxiliary aids and services are available upon request to individuals with disabilities.
-            </p>
-            <p className="tabular mt-2 text-muted">
-              <span className="whitespace-nowrap">
-                TTY:{" "}
-                <a href={site.tty.href} className="link inline-block py-2">
-                  1-800-662-1220
-                </a>
-              </span>{" "}
-              /{" "}
-              <span className="whitespace-nowrap">
-                Voice Relay:{" "}
-                <a href={site.voiceRelay.href} className="link inline-block py-2">
-                  1-800-421-1220
-                </a>
-              </span>
-            </p>
+          <div className="mt-10 grid12 gap-y-4 border-t border-line-strong pt-7" data-reveal>
+            <h3 className="t-label col-span-12 lg:col-span-5">Equal opportunity &amp; accessibility</h3>
+            <div className="col-span-12 lg:col-span-7">
+              <p><strong className="font-semibold text-violet">RDRC is an equal opportunity organization/program.</strong> Auxiliary aids and services are available upon request to individuals with disabilities.</p>
+              <p className="tabular mt-2 text-muted">
+                <span className="whitespace-nowrap">TTY: <a href={site.tty.href} className="link inline-block py-2">1-800-662-1220</a></span>{" "} / {" "}
+                <span className="whitespace-nowrap">Voice Relay: <a href={site.voiceRelay.href} className="link inline-block py-2">1-800-421-1220</a></span>
+              </p>
+            </div>
           </div>
         </div>
       </section>
