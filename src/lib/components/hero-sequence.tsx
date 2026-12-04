@@ -70,31 +70,37 @@ export default function HeroSequence({ slides }: { slides: Slide[] }) {
 
   return (
     <figure className="hero-seq">
-      <div className="hero-seq__frame">
-        {slides.map((s, i) => (
-          <div
-            key={s.src}
-            className="hero-seq__slide"
-            data-state={i === index ? "current" : i === previous ? "previous" : "idle"}
-            // The opening photograph is uncovered with the page; later ones slide in over the last.
-            data-first={previous === null ? "" : undefined}
-            aria-hidden={i !== index}
-          >
-            <Image
-              ref={(el) => {
-                imgs.current[i] = el
-              }}
-              src={s.src}
-              alt={s.caption}
-              width={s.w}
-              height={s.h}
-              sizes="(min-width: 1024px) 42vw, 54vw"
-              loading={i === 0 || warm ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : undefined}
-              preload={i === 0}
-            />
-          </div>
-        ))}
+      <div className="hero-seq__border">
+        <span className="hero-seq__spark hero-seq__spark--tl" aria-hidden="true" />
+        <span className="hero-seq__spark hero-seq__spark--tr" aria-hidden="true" />
+        <span className="hero-seq__spark hero-seq__spark--bl" aria-hidden="true" />
+        <span className="hero-seq__spark hero-seq__spark--br" aria-hidden="true" />
+        <div className="hero-seq__frame">
+          {slides.map((s, i) => (
+            <div
+              key={s.src}
+              className="hero-seq__slide"
+              data-state={i === index ? "current" : i === previous ? "previous" : "idle"}
+              // The opening photograph is uncovered with the page; later ones slide in over the last.
+              data-first={previous === null ? "" : undefined}
+              aria-hidden={i !== index}
+            >
+              <Image
+                ref={(el) => {
+                  imgs.current[i] = el
+                }}
+                src={s.src}
+                alt={s.caption}
+                width={s.w}
+                height={s.h}
+                sizes="(min-width: 1024px) 42vw, 54vw"
+                loading={i === 0 || warm ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : undefined}
+                preload={i === 0}
+              />
+            </div>
+          ))}
+        </div>
       </div>
       <figcaption className="mt-3 flex items-start justify-between gap-x-6 gap-y-1 max-sm:flex-col">
         <div className="hero-seq__captions t-small max-w-[30rem] flex-1 text-muted" aria-live={playing && auto ? "off" : "polite"}>
