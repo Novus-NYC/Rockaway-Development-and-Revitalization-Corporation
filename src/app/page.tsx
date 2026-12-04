@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import EventsCalendar from "@/lib/components/events-calendar"
 import HeroSequence from "@/lib/components/hero-sequence"
+import HeroWaves from "@/lib/components/hero-waves"
 import { Arrow, Seal } from "@/lib/components/icons"
 import { Rich } from "@/lib/components/rich"
 import Words from "@/lib/components/words"
@@ -52,6 +53,7 @@ export default function HomePage() {
       {/* 1. The name, lettered at street scale on the seal's violet. The photographs hang off
           the bottom of the band onto the paper below. */}
       <section className="home-hero relative overflow-clip text-paper">
+        <HeroWaves />
         <Seal className="hero-seal pointer-events-none absolute -right-[14vw] -top-[10vw] w-[60vw] max-w-[56rem] text-[#36196b] max-lg:-right-[45vw] max-lg:top-[2rem] max-lg:w-[120vw]" />
         <div className="home-hero__content wrap relative grid12 items-center gap-y-4">
           <div className="col-span-12 lg:col-span-6" data-intro style={{ "--i": 2 } as React.CSSProperties}>

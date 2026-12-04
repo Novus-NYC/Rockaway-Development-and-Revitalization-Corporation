@@ -1375,6 +1375,13 @@ html[data-nav] .hero-seq__frame::after {
   --hang: 8rem;
   background: linear-gradient(var(--violet) calc(100% - var(--hang)), var(--paper) 0);
 }
+.hero-waves {
+  position: absolute;
+  inset: 0 0 var(--hang);
+  width: 100%;
+  height: calc(100% - var(--hang));
+  pointer-events: none;
+}
 .home-hero__content {
   min-height: calc(100svh - var(--header-h) - 2.75rem);
   align-content: center;
