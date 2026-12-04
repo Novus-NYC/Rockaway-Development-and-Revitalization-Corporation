@@ -1372,18 +1372,40 @@ html[data-nav] .hero-seq__frame::after {
    Home opening: violet down to a line part-way through the photographs, so the photograph and
    its caption hang off the band onto the paper below. */
 .home-hero {
-  --hang: 13rem;
+  --hang: 8rem;
   background: linear-gradient(var(--violet) calc(100% - var(--hang)), var(--paper) 0);
-  padding-bottom: 0.5rem;
 }
-@media (min-width: 640px) {
-  .home-hero {
-    --hang: 10rem;
-  }
+.home-hero__content {
+  min-height: calc(100svh - var(--header-h) - 2.75rem);
+  align-content: center;
+  padding-block: clamp(1rem, 3vh, 2rem);
+}
+.home-hero__name {
+  font-size: clamp(3.25rem, 10vw, 8rem);
+  line-height: 0.9;
+}
+.home-hero__subtitle {
+  font-size: clamp(1.25rem, 2.7vw, 2.5rem);
+  line-height: 1.05;
+}
+.home-hero__quote {
+  font-size: clamp(1.05rem, 1.8vw, 1.65rem);
+}
+.home-hero .hero-seq__frame {
+  height: min(29vh, 20rem);
+  aspect-ratio: auto;
 }
 @media (min-width: 1024px) {
   .home-hero {
-    --hang: clamp(9rem, 12vw, 12rem);
+    --hang: 0rem;
+  }
+  .home-hero .hero-seq__frame {
+    height: min(50vh, 32rem);
+  }
+  .home-hero .hero-seq__captions,
+  .home-hero .hero-seq__captions + div,
+  .home-hero .hero-seq__captions + div span {
+    color: var(--lilac);
   }
 }
 

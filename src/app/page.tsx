@@ -53,39 +53,32 @@ export default function HomePage() {
           the bottom of the band onto the paper below. */}
       <section className="home-hero relative overflow-clip text-paper">
         <Seal className="hero-seal pointer-events-none absolute -right-[14vw] -top-[10vw] w-[60vw] max-w-[56rem] text-[#36196b] max-lg:-right-[45vw] max-lg:top-[2rem] max-lg:w-[120vw]" />
-        <div className="wrap relative pt-[clamp(2rem,5vw,4.5rem)]">
-          <h1 className="font-display" data-intro="words">
-            <span className="block text-[clamp(4.25rem,18.6vw,17rem)] leading-[0.82] tracking-[-0.045em] text-brass-light max-[389px]:text-[4rem]">
-              <Words text="Rockaway" />
-            </span>
-            <span className="mt-[clamp(0.75rem,1.6vw,1.5rem)] block max-w-[17em] text-[clamp(1.625rem,0.9rem+2.9vw,3.875rem)] leading-[1.02] tracking-[-0.025em]">
-              <Words text="Development & Revitalization Corporation" start={1} />
-            </span>
-          </h1>
-
-          <div className="grid12 mt-[clamp(2.25rem,5vw,4.5rem)] items-start gap-y-10">
-            <div className="col-span-12 lg:col-span-5 lg:pr-4" data-intro style={{ "--i": 2 } as React.CSSProperties}>
-              <blockquote>
-                <p className="serif-italic text-[clamp(1.5rem,1.05rem+1.5vw,2.5rem)] leading-[1.14] tracking-[-0.012em]">
-                  &ldquo;Our goal is to revitalize our community by investing in its most precious resource, people&hellip;&rdquo;
-                </p>
-                <footer className="mt-5 flex items-center gap-4">
-                  <span aria-hidden="true" className="h-px w-10 bg-brass-light" />
-                  <cite className="not-italic text-lilac">Kevin Alexander, President &amp; CEO</cite>
-                </footer>
-              </blockquote>
-              <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <Link href="/contact-us/" className="btn btn--light">
-                  Contact Us <Arrow />
-                </Link>
-                <a href={site.phone.href} className="link tabular inline-flex min-h-[44px] items-center text-[1.0625rem]">
-                  {site.phone.label}
-                </a>
-              </div>
+        <div className="home-hero__content wrap relative grid12 items-center gap-y-4">
+          <div className="col-span-12 lg:col-span-6" data-intro style={{ "--i": 2 } as React.CSSProperties}>
+            <h1 className="font-display" data-intro="words">
+              <span className="home-hero__name block text-brass-light tracking-[-0.045em]">
+                <Words text="Rockaway" />
+              </span>
+              <span className="home-hero__subtitle mt-2 block max-w-[17em] tracking-[-0.025em]">
+                <Words text="Development & Revitalization Corporation" start={1} />
+              </span>
+            </h1>
+            <blockquote className="home-hero__quote mt-5">
+              <p className="serif-italic leading-[1.14] tracking-[-0.012em]">
+                &ldquo;Our goal is to revitalize our community by investing in its most precious resource, people&hellip;&rdquo;
+              </p>
+              <footer className="mt-3 flex items-center gap-4">
+                <span aria-hidden="true" className="h-px w-10 bg-brass-light" />
+                <cite className="not-italic text-lilac">Kevin Alexander, President &amp; CEO</cite>
+              </footer>
+            </blockquote>
+            <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+              <Link href="/contact-us/" className="btn btn--light">Contact Us <Arrow /></Link>
+              <a href={site.phone.href} className="link tabular inline-flex min-h-[44px] items-center text-[1.0625rem]">{site.phone.label}</a>
             </div>
-            <div className="col-span-12 lg:col-span-7">
-              <HeroSequence slides={slides} />
-            </div>
+          </div>
+          <div className="col-span-12 lg:col-span-6">
+            <HeroSequence slides={slides} />
           </div>
         </div>
       </section>
