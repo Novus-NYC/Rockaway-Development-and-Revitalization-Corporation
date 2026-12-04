@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHeader title="Meet the Fellows" trail={[{ label: "SEQBI", href: "/seqbi/" }]} />
+      <PageHeader title="Meet the Fellows" trail={[{ label: "SEQBI", href: "/seqbi/" }]} image={{ src: "/media/2025/09/Bitmap-12.webp", alt: "SEQBI Fellows seated at round tables during a class session, applauding" }} />
       <div className="wrap border-t border-line pb-[var(--s-normal)] pt-[var(--s-tight)]">
         <ul className="grid gap-x-[var(--gutter)] gap-y-10 md:grid-cols-3">
           {cohorts.map((c, i) => {

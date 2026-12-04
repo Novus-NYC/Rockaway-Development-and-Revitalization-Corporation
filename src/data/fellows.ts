@@ -7,11 +7,12 @@ export type Winner = { place: string; name: string; business: string; photos: st
 
 const all = data as Record<string, { roster: Fellow[]; winners: Winner[] }>
 
-// The banner photograph of each page on rdrc.org (the Spring 2025 winners page has none).
+// The Spring 2025 winners page uses the class photograph as its background.
 const images: Record<string, { src: string; alt: string }> = {
   "fall-2024": { src: "/media/2025/09/Bitmap-png.webp", alt: "The Fall 2024 class standing together in front of a living green wall at Resorts World" },
   "fall-2024-winners": { src: "/media/2025/09/Bitmap-1-png.webp", alt: "Pitch competition winners being interviewed after the Fall 2024 final" },
   "spring-2025": { src: "/media/2025/09/Bitmap-5.webp", alt: "The Spring 2025 class in a conference room, gathered around a presentation check" },
+  "spring-2025-winners": { src: "/media/2025/09/Bitmap-5.webp", alt: "The Spring 2025 class in a conference room, gathered around a presentation check" },
   "summer-2025": { src: "/media/2025/09/Bitmap-9.webp", alt: "The Summer 2025 class holding their certificates in front of a Resorts World backdrop" },
   "summer-2025-winners": { src: "/media/2025/09/Bitmap-10.webp", alt: "The Summer 2025 class with three presentation checks for the pitch competition winners" },
 }

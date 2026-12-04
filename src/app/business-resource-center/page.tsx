@@ -43,7 +43,7 @@ export default function Page() {
   const secs = outline(data as Block[])
   return (
     <>
-      <PageHeader title="COVID-19 Business Resource Center" trail={[{ label: "Areas of focus" }, { label: "Commercial Revitalization", href: "/commercial-revitalization/" }]} />
+      <PageHeader title="COVID-19 Business Resource Center" trail={[{ label: "Areas of focus" }, { label: "Commercial Revitalization", href: "/commercial-revitalization/" }]} image={{ src: "/media/2019/04/page-slider-commercial.jpg", alt: "A tree-lined plaza under renovation behind construction fencing" }} />
       <div className="wrap grid12 gap-y-8 border-t border-line pb-[var(--s-normal)] pt-[var(--s-tight)]">
         <aside className="col-span-12 lg:col-span-3">
           <SectionIndex items={secs.map((s) => ({ id: s.id, title: s.title }))} />

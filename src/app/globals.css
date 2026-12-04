@@ -1471,13 +1471,34 @@ html[data-nav] .hero-seq__frame::after {
   }
 }
 
-/* Page header: a violet band with the title lettered big; the page's photograph hangs off it. */
-.page-band {
-  --hang: 0rem;
-  background: linear-gradient(var(--violet) calc(100% - var(--hang)), var(--paper) 0);
+/* Full-width interior page heroes. */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--violet);
 }
-.page-band[data-hang] {
-  --hang: clamp(4rem, 9vw, 8rem);
+.page-hero__image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+.page-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(30 13 65 / 0.9), rgb(30 13 65 / 0.58)), linear-gradient(0deg, rgb(30 13 65 / 0.4), transparent 70%);
+}
+.page-hero__content {
+  min-height: clamp(24rem, 68svh, 48rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.page-hero__caption { max-width: 38rem; }
+@media (max-width: 639px) {
+  .page-hero__content { min-height: 60svh; }
+  .page-hero__shade { background: rgb(30 13 65 / 0.76); }
 }
 .page-band .t-label,
 .page-band .t-label a {

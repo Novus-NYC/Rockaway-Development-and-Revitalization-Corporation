@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Arrow } from "@/lib/components/icons"
@@ -72,9 +73,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   return (
     <article>
-      <header className="page-band text-paper">
-        <div className="wrap grid12 pb-[clamp(2.75rem,5vw,4.5rem)] pt-[clamp(2.5rem,5vw,4.5rem)]">
-        <div className="col-span-12 lg:col-span-10">
+      <header className="page-band page-hero text-paper">
+        <Image src="/media/2019/12/header-slider-01.jpg" alt="Rendering of a rebuilt Downtown Far Rockaway street and public plaza" fill sizes="100vw" className="page-hero__image" priority />
+        <div className="page-hero__shade" aria-hidden="true" />
+        <div className="wrap page-hero__content relative">
+        <div className="max-w-[65rem]">
           <p className="t-label flex flex-wrap gap-x-2" data-intro>
             <Link href="/rdrcnews/" className="-my-3 inline-flex min-h-[44px] items-center"><span className="draw">RDRC News</span></Link>
             <span aria-hidden="true" className="opacity-70">/</span>
