@@ -43,6 +43,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <li key={f.name + i} className="border-t border-line py-5" data-reveal style={{ "--i": i % 3 } as React.CSSProperties}>
                 <p className="t-h3">{f.name}</p>
                 <p className="mt-1 text-muted">{f.business}</p>
+                {f.links?.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="link mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-violet" aria-label={`${link.label} for ${f.business} (opens in a new tab)`}>
+                    {link.label} <Arrow dir="out" />
+                  </a>
+                ))}
+                {!f.links?.length && <p className="mt-2 text-sm text-muted">Business link coming soon</p>}
               </li>
             ))}
           </ul>
@@ -63,6 +69,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <p className="t-label mt-6">{w.place}</p>
                 <p className="t-h2 mt-2 !text-[clamp(1.5rem,1.25rem+1vw,2rem)]">{w.name}</p>
                 <p className="mt-1.5 text-muted">{w.business}</p>
+                {w.links?.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="link mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-violet" aria-label={`${link.label} for ${w.business} (opens in a new tab)`}>
+                    {link.label} <Arrow dir="out" />
+                  </a>
+                ))}
+                {!w.links?.length && <p className="mt-2 text-sm text-muted">Business link coming soon</p>}
               </li>
             ))}
           </ol>

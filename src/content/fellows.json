@@ -11,15 +11,33 @@
    },
    {
     "name": "Ayinde Calloway",
-    "business": "Glorious Clean One, Inc."
+    "business": "Glorious Clean One, Inc.",
+    "links": [
+     {
+      "label": "View business profile",
+      "href": "https://www.nybizdb.com/company/glorious-clean-one-inc-7308005/"
+     }
+    ]
    },
    {
     "name": "Shenna Vaughn & William Bentley",
-    "business": "Vaughn Bentley Creative"
+    "business": "Vaughn Bentley Creative",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://www.vaughnbentleycreative.com/"
+     }
+    ]
    },
    {
     "name": "Eric Shane Busuttil & Nadia Vega",
-    "business": "O’Rita’s Rosters LLC"
+    "business": "O’Rita’s Rosters LLC",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://www.oritasroasters.com/"
+     }
+    ]
    },
    {
     "name": "Hidelkis Nunez Hernandez",
@@ -35,11 +53,23 @@
    },
    {
     "name": "Sylvia Cothia",
-    "business": "Jetway HVAC Services"
+    "business": "Jetway HVAC Services",
+    "links": [
+     {
+      "label": "View business profile",
+      "href": "https://www.rdrc.org/rdrcnews/rdrc-business-spotlight/"
+     }
+    ]
    },
    {
     "name": "A. Rashaun Banjo",
-    "business": "Prolific Consulting Services"
+    "business": "Prolific Consulting Services",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://prolificconsultingservices.com/"
+     }
+    ]
    },
    {
     "name": "Emmanuel Loncke",
@@ -47,19 +77,43 @@
    },
    {
     "name": "Linda Doomes",
-    "business": "Eggcellent Quiche"
+    "business": "Eggcellent Quiche",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://www.eggcellentquiche.com/"
+     }
+    ]
    },
    {
     "name": "Darlene J. Edwards",
-    "business": "The Best Goodie Bag, Inc."
+    "business": "The Best Goodie Bag, Inc.",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://www.thebestgoodiebag.com/"
+     }
+    ]
    },
    {
     "name": "Ayinde Calloway",
-    "business": "The Best Goodie Bag, Inc."
+    "business": "The Best Goodie Bag, Inc.",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://www.thebestgoodiebag.com/"
+     }
+    ]
    },
    {
     "name": "Krowker Direny",
-    "business": "Around Are World LLC DBA Microtagged"
+    "business": "Around Are World LLC DBA Microtagged",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://aroundareworld.com/"
+     }
+    ]
    }
   ],
   "winners": [
@@ -69,6 +123,12 @@
     "business": "Prolific Consulting Services",
     "photos": [
      "/media/2025/09/Bitmap-2-png.webp"
+    ],
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://prolificconsultingservices.com/"
+     }
     ]
    },
    {
@@ -85,6 +145,12 @@
     "business": "Vaughn Bentley Creative",
     "photos": [
      "/media/2025/09/Bitmap-4.webp"
+    ],
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://www.vaughnbentleycreative.com/"
+     }
     ]
    }
   ]
@@ -97,7 +163,13 @@
    },
    {
     "name": "Robert Alleyne",
-    "business": "Alleyne Consulting Group"
+    "business": "Alleyne Consulting Group",
+    "links": [
+     {
+      "label": "View business profile",
+      "href": "https://vetbiznyc.cityofnewyork.us/profiles/1316/"
+     }
+    ]
    },
    {
     "name": "Ade Adeeko",
@@ -109,11 +181,23 @@
    },
    {
     "name": "Stephanie Berwick",
-    "business": "SBR Provisions, LLC/ Pastazerts"
+    "business": "SBR Provisions, LLC/ Pastazerts",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://pastazerts.com/"
+     }
+    ]
    },
    {
     "name": "Shaleem Bush",
-    "business": "BeingEgypt, LLC"
+    "business": "BeingEgypt, LLC",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://beingegypt.com/"
+     }
+    ]
    },
    {
     "name": "Jayla Davis",
@@ -125,11 +209,23 @@
    },
    {
     "name": "LJ Finney",
-    "business": "IN-18 LLC"
+    "business": "IN-18 LLC",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://in-18.com/"
+     }
+    ]
    },
    {
     "name": "Jyoti Jaiswal",
-    "business": "Kush Oasis Enterprise, LLC"
+    "business": "Kush Oasis Enterprise, LLC",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://omsutra.com/"
+     }
+    ]
    },
    {
     "name": "Tamaree Kepple",
@@ -147,6 +243,12 @@
     "business": "Being Egypt",
     "photos": [
      "/media/2025/10/Shaleem_Bush-removebg-preview.webp"
+    ],
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://beingegypt.com/"
+     }
     ]
    },
    {
@@ -155,6 +257,12 @@
     "business": "Kush Oasis Enterprises, LLC",
     "photos": [
      "/media/2025/10/JyotiJaiswal_OMSutra_Founder_and_CEO-removebg-preview.webp"
+    ],
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://omsutra.com/"
+     }
     ]
    },
    {
@@ -163,6 +271,12 @@
     "business": "Pastazerts",
     "photos": [
      "/media/2025/10/Stephanie_Berwick-removebg-preview.webp"
+    ],
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://pastazerts.com/"
+     }
     ]
    }
   ]
@@ -207,7 +321,13 @@
    },
    {
     "name": "Sharmeika Davis & LeRon Davis",
-    "business": "Qikykidz LLC"
+    "business": "Qikykidz LLC",
+    "links": [
+     {
+      "label": "View business profile",
+      "href": "https://pausetheworldforpeace.org/sharmeika-davis-boyd-is-an-accomplished-author-entrepreneur-motivational-speaker-and-community-leader-best-known-as-the-founder-and-owner-of-qiky-kidz-llc/"
+     }
+    ]
    },
    {
     "name": "Tameka Radway",
@@ -215,7 +335,13 @@
    },
    {
     "name": "Tia Jackson",
-    "business": "Johntines Boutique"
+    "business": "Johntines Boutique",
+    "links": [
+     {
+      "label": "View business profile",
+      "href": "https://www.linkedin.com/in/tia-jackson-053ab653"
+     }
+    ]
    },
    {
     "name": "Charmaine Fisher",
@@ -223,7 +349,13 @@
    },
    {
     "name": "Olusola Sowemimo",
-    "business": "SURFACE 3 Meeting Room, LLC"
+    "business": "SURFACE 3 Meeting Room, LLC",
+    "links": [
+     {
+      "label": "Visit business website",
+      "href": "https://surface3room.com/"
+     }
+    ]
    },
    {
     "name": "Metognisse Folly",
@@ -238,6 +370,12 @@
     "photos": [
      "/media/2025/10/Sharmeika-Davis-Boyd.webp",
      "/media/2025/10/La_Ron_Boyd-removebg-preview-1.webp"
+    ],
+    "links": [
+     {
+      "label": "View business profile",
+      "href": "https://pausetheworldforpeace.org/sharmeika-davis-boyd-is-an-accomplished-author-entrepreneur-motivational-speaker-and-community-leader-best-known-as-the-founder-and-owner-of-qiky-kidz-llc/"
+     }
     ]
    },
    {

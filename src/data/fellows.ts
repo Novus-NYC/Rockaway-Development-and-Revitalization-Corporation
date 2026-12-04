@@ -1,8 +1,9 @@
 import data from "@/content/fellows.json"
 import { cohorts } from "@/data/site"
 
-export type Fellow = { name: string; business: string }
-export type Winner = { place: string; name: string; business: string; photos: string[] }
+type BusinessLink = { label: string; href: string }
+export type Fellow = { name: string; business: string; links?: BusinessLink[] }
+export type Winner = { place: string; name: string; business: string; photos: string[]; links?: BusinessLink[] }
 
 const all = data as Record<string, { roster: Fellow[]; winners: Winner[] }>
 
