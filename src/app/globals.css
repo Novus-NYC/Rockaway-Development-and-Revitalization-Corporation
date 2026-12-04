@@ -1569,3 +1569,39 @@ a:focus-visible .draw {
 .band-mist .callout {
   background: var(--paper);
 }
+
+/* Supporters move in continuous rows, with a scrollable, still alternative. */
+.supporters__viewport {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.supporters__track {
+  display: flex;
+  width: max-content;
+  animation: supporters-scroll 55s linear infinite;
+}
+.supporters__group {
+  display: flex;
+  flex: none;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0.75rem 0 0;
+  list-style: none;
+}
+.supporters__item {
+  width: clamp(10rem, 16vw, 14rem);
+  flex: none;
+}
+.supporters[data-paused="true"] .supporters__track,
+.supporters__viewport:hover .supporters__track,
+.supporters__viewport:focus-within .supporters__track {
+  animation-play-state: paused;
+}
+@keyframes supporters-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .supporters__track { animation: none; }
+  .supporters__group[aria-hidden="true"] { display: none; }
+  .supporters__pause { display: none; }
+}
